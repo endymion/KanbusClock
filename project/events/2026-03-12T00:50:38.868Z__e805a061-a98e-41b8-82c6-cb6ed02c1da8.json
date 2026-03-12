@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "e805a061-a98e-41b8-82c6-cb6ed02c1da8",
+  "issue_id": "kanbus-aa76e6ff-c5ab-4dbf-9c34-e372bec3bf62",
+  "event_type": "issue_created",
+  "occurred_at": "2026-03-12T00:50:38.868Z",
+  "actor_id": "ryan.porter",
+  "payload": {
+    "assignee": null,
+    "description": "Run command resolves IP via precedence: CLI --ip > YAML device.ip > env > default. Add --config path support.",
+    "issue_type": "story",
+    "labels": [],
+    "parent": "kanbus-3aeef39c-03f2-4042-9bd2-47862b85ce80",
+    "priority": 2,
+    "status": "open",
+    "title": "Story 1: YAML config loading + IP precedence in run"
+  }
+}

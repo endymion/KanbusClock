@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:18:06.243Z",
+  "overlay_event_id": "8cb7e0bf-d9d4-44aa-85ca-0d4dea66d9c5",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-d8adee3e-33ee-40fc-b648-8d7c8300866e",
+    "title": "Test Issue",
+    "description": "```mermaid\ngraph TD\n  A --> B\n```",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:18:06.240819Z",
+    "updated_at": "2026-03-12T03:18:06.240819Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

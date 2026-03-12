@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:15:36.904Z",
+  "overlay_event_id": "96cfa567-2535-493a-855e-e1461a49d396",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-a9a64b86-0420-4d9d-9fd1-24c660fef07a",
+    "title": "Child short parent",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": "kanbus-abcdef123456",
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:15:36.902345Z",
+    "updated_at": "2026-03-12T03:15:36.902345Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

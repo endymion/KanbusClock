@@ -1,0 +1,33 @@
+{
+  "overlay_ts": "2026-03-12T03:17:58.900Z",
+  "overlay_event_id": "e9ae5f14-0c25-4d3a-9ecf-0b5a67922306",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-update",
+    "title": "Test Issue",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [
+      {
+        "id": "abc123",
+        "author": "user@example.com",
+        "text": "Updated",
+        "created_at": "2026-03-12T03:17:58.890944Z"
+      }
+    ],
+    "created_at": "2026-03-12T03:17:58.890944Z",
+    "updated_at": "2026-03-12T03:17:58.898273Z",
+    "closed_at": null,
+    "custom": {
+      "project_label": "kanbus",
+      "source": "shared"
+    }
+  }
+}

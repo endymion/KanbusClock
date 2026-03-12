@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:03:38.059Z",
+  "overlay_event_id": "9d701006-16e7-493f-be91-0fbadfe731fe",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-47d034ed-2b2f-4e1c-bcbe-a5d88dee8f07",
+    "title": "Bad Parent",
+    "description": "",
+    "type": "epic",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": "kanbus-epic01",
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:03:38.056858Z",
+    "updated_at": "2026-03-12T03:03:38.056858Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "c5435eec-6eff-4feb-a3ce-81ac6a3fd11c",
+  "issue_id": "kanbus-c0a1836e-2b91-468b-94b5-a7571e461f86",
+  "event_type": "issue_created",
+  "occurred_at": "2026-03-12T00:03:36.872Z",
+  "actor_id": "ryan.porter",
+  "payload": {
+    "assignee": null,
+    "description": "Implement Pixoo FrameSink adapter and reconnect/rotation behavior.",
+    "issue_type": "story",
+    "labels": [],
+    "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+    "priority": 2,
+    "status": "open",
+    "title": "Pixoo adapter implementation"
+  }
+}

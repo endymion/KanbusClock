@@ -1,0 +1,30 @@
+{
+  "overlay_ts": "2026-03-12T02:56:24.740Z",
+  "overlay_event_id": "d3471698-5d7d-4178-bc56-00955f48a342",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-b37771b1-e56d-43cc-8db5-0b9a6fb4235c",
+    "title": "React clock hands stall (second/minute not advancing)",
+    "description": "Clock displays but second/minute hands can stall. Need runtime frame refresh to advance continuously in KanbusClock.",
+    "type": "bug",
+    "status": "in_progress",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+    "labels": [],
+    "dependencies": [],
+    "comments": [
+      {
+        "id": "801be395-12c6-4c3a-a1ca-65291a949207",
+        "author": "unknown",
+        "text": "Patched Pixoo frame push path to use incrementing PicID per frame (instead of fixed 0), plus base64 PicData. Started clock upside-down with second hand ON for live validation.",
+        "created_at": "2026-03-12T02:56:24.739844Z"
+      }
+    ],
+    "created_at": "2026-03-12T02:54:20.676743Z",
+    "updated_at": "2026-03-12T02:56:24.739844Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

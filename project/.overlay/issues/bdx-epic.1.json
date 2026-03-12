@@ -1,0 +1,28 @@
+{
+  "overlay_ts": "2026-03-12T03:18:39.767Z",
+  "overlay_event_id": "fd357995-f21a-4c8d-a4bd-4d9f2f636c21",
+  "overrides": null,
+  "issue": {
+    "id": "bdx-epic.1",
+    "title": "Beads child",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": "dev@example.com",
+    "parent": "bdx-epic",
+    "labels": [],
+    "dependencies": [
+      {
+        "target": "bdx-epic",
+        "type": "parent-child"
+      }
+    ],
+    "comments": [],
+    "created_at": "2026-03-12T03:18:39.765976Z",
+    "updated_at": "2026-03-12T03:18:39.765976Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:03:24.404Z",
+  "overlay_event_id": "f2986706-d7f3-484f-9d93-5359cac871d5",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-c9369224-187e-4d14-95b9-db2bd6c9ffd3",
+    "title": "Local task",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:03:24.383355Z",
+    "updated_at": "2026-03-12T03:03:24.383355Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

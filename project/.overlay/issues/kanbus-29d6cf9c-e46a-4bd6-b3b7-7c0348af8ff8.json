@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T02:56:55.997Z",
+  "overlay_event_id": "8b5b8f6b-47ab-4537-a84c-d715b22d0bcf",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-29d6cf9c-e46a-4bd6-b3b7-7c0348af8ff8",
+    "title": "No hooks via flag",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T02:56:55.995398Z",
+    "updated_at": "2026-03-12T02:56:55.995398Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

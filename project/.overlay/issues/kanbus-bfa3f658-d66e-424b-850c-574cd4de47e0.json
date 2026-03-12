@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T02:56:55.005Z",
+  "overlay_event_id": "bab68df4-12dc-4875-b9fa-40285635c27e",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-bfa3f658-d66e-424b-850c-574cd4de47e0",
+    "title": "Hook observer failure",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T02:56:55.003476Z",
+    "updated_at": "2026-03-12T02:56:55.003476Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

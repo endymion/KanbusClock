@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "cb6559e6-b8de-45b4-80dc-212c3183cc83",
+  "issue_id": "kanbus-6e7258e3-77bb-4bc9-a833-34e9c5f7d3a9",
+  "event_type": "issue_created",
+  "occurred_at": "2026-03-12T00:03:36.856Z",
+  "actor_id": "ryan.porter",
+  "payload": {
+    "assignee": null,
+    "description": "Scaffold standalone KanbusClock repo with Python package, tests, and CI.",
+    "issue_type": "story",
+    "labels": [],
+    "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+    "priority": 2,
+    "status": "open",
+    "title": "Repo scaffold + packaging"
+  }
+}

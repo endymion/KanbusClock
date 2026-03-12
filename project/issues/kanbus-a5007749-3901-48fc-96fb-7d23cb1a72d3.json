@@ -1,0 +1,49 @@
+{
+  "id": "kanbus-a5007749-3901-48fc-96fb-7d23cb1a72d3",
+  "title": "Story 2: scan command + interactive save to config",
+  "description": "Add scan command (start IP + count) listing reachable Pixoo devices; optionally prompt per found device to save as device.ip in YAML.",
+  "type": "story",
+  "status": "in_progress",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-3aeef39c-03f2-4042-9bd2-47862b85ce80",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "10d88136-c359-45bc-91ad-8658a7bd9fde",
+      "author": "ryan.porter",
+      "text": "Starting implementation: add standalone scan command, probe logic, listing, and interactive save-to-config flow.",
+      "created_at": "2026-03-12T00:50:38.918309Z"
+    },
+    {
+      "id": "cdccf696-b4e8-492d-aff4-92a2aa40a6df",
+      "author": "ryan.porter",
+      "text": "Implemented Story 2: added scan command with start-ip+count probing, text/json output, and interactive per-device save to YAML (last accepted wins).",
+      "created_at": "2026-03-12T00:53:08.140225Z"
+    },
+    {
+      "id": "73771f41-5dc2-4317-9a64-89cde406cf6d",
+      "author": "unknown",
+      "text": "Implemented Story 2: added scan command with start-ip+count probing, timeout control, text/json output, and interactive save-to-config flow (TTY only, last accepted IP wins). Added tests in tests/test_discovery.py and tests/test_cli_config_scan.py.",
+      "created_at": "2026-03-12T00:55:50.977722Z"
+    },
+    {
+      "id": "55abe90b-baf3-4b3b-a935-e5b721e6e317",
+      "author": "unknown",
+      "text": "Improved scan UX defaults so plain  works without extra flags: local subnet start (x.y.z.1), count=254, timeout=350ms, workers=32, plus parallel progress output. Added tests and validated live discovery on 192.168.0.23.",
+      "created_at": "2026-03-12T02:27:16.280065Z"
+    },
+    {
+      "id": "578b14ac-4733-438f-b266-f4e9cbb3d9da",
+      "author": "unknown",
+      "text": "Improved scan UX defaults so plain scan works without extra flags: local subnet start (x.y.z.1), count=254, timeout=350ms, workers=32, and parallel progress output. Added tests and validated live discovery on 192.168.0.23.",
+      "created_at": "2026-03-12T02:27:23.638334Z"
+    }
+  ],
+  "created_at": "2026-03-12T00:50:38.880122Z",
+  "updated_at": "2026-03-12T02:27:23.638334Z",
+  "closed_at": null,
+  "custom": {}
+}

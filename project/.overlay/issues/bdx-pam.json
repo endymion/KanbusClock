@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:18:39.758Z",
+  "overlay_event_id": "3567981f-04a0-4c74-a6a6-9eb7ad689f89",
+  "overrides": null,
+  "issue": {
+    "id": "bdx-pam",
+    "title": "Beads epic",
+    "description": "",
+    "type": "epic",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": "dev@example.com",
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:18:39.756423Z",
+    "updated_at": "2026-03-12T03:18:39.756423Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

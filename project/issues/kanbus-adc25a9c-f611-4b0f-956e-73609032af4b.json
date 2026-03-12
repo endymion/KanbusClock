@@ -1,0 +1,31 @@
+{
+  "id": "kanbus-adc25a9c-f611-4b0f-956e-73609032af4b",
+  "title": "Kanbus watcher + app migration",
+  "description": "Migrate kanbus clock orchestration, gossip watcher, and card rendering into kanbusclock.apps.",
+  "type": "story",
+  "status": "closed",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "08a65591-c52e-4a82-b67f-64bfdb5251e0",
+      "author": "ryan.porter",
+      "text": "Started app migration: porting kanbus_clock orchestration + gossip watcher into kanbusclock.apps.",
+      "created_at": "2026-03-12T00:03:46.189377Z"
+    },
+    {
+      "id": "f713a7d5-3078-4969-9ca2-60275b4c6468",
+      "author": "ryan.porter",
+      "text": "App migration complete: moved kanbus_clock orchestration into kanbusclock.apps with standalone imports and runtime behavior parity on React path.",
+      "created_at": "2026-03-12T00:09:58.390003Z"
+    }
+  ],
+  "created_at": "2026-03-12T00:03:36.880332Z",
+  "updated_at": "2026-03-12T00:10:14.552654Z",
+  "closed_at": "2026-03-12T00:10:14.552654Z",
+  "custom": {}
+}

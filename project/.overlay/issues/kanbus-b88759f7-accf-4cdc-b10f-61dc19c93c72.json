@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:18:57.616Z",
+  "overlay_event_id": "580357b0-1b82-4534-ac7d-a57e6a718307",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-b88759f7-accf-4cdc-b10f-61dc19c93c72",
+    "title": "Snapshot issue",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:18:57.614504Z",
+    "updated_at": "2026-03-12T03:18:57.614504Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

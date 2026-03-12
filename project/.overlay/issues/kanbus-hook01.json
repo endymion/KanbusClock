@@ -1,0 +1,33 @@
+{
+  "overlay_ts": "2026-03-12T03:18:30.130Z",
+  "overlay_event_id": "83e052ac-fe0f-40c5-9c7f-0b96aef4b530",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-hook01",
+    "title": "Title",
+    "description": "",
+    "type": "task",
+    "status": "closed",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [
+      {
+        "id": "613a7cf3-24be-46fa-bbd3-598f949bb8bf",
+        "author": "dev@example.com",
+        "text": "Hook comment",
+        "created_at": "2026-03-12T03:18:30.093276Z"
+      }
+    ],
+    "created_at": "2026-02-11T00:00:00Z",
+    "updated_at": "2026-03-12T03:18:30.127512Z",
+    "closed_at": "2026-03-12T03:18:30.127512Z",
+    "custom": {
+      "project_label": "kanbus",
+      "source": "shared"
+    }
+  }
+}

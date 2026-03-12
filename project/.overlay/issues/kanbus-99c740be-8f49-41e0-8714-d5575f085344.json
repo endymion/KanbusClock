@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:18:39.841Z",
+  "overlay_event_id": "701b7e61-f3ab-4cde-8650-03e39aa78c97",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-99c740be-8f49-41e0-8714-d5575f085344",
+    "title": "Native epic",
+    "description": "",
+    "type": "epic",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:18:39.839280Z",
+    "updated_at": "2026-03-12T03:18:39.839280Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

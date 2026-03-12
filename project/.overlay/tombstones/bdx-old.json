@@ -1,0 +1,8 @@
+{
+  "op": "delete",
+  "project": "kanbus",
+  "id": "bdx-old",
+  "event_id": null,
+  "ts": "2026-03-12T03:18:08.805Z",
+  "ttl_s": 86400
+}

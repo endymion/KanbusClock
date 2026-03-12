@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "4b41a16f-43ab-428c-aa00-67456d841d30",
+  "issue_id": "kanbus-adc25a9c-f611-4b0f-956e-73609032af4b",
+  "event_type": "issue_created",
+  "occurred_at": "2026-03-12T00:03:36.880Z",
+  "actor_id": "ryan.porter",
+  "payload": {
+    "assignee": null,
+    "description": "Migrate kanbus clock orchestration, gossip watcher, and card rendering into kanbusclock.apps.",
+    "issue_type": "story",
+    "labels": [],
+    "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+    "priority": 2,
+    "status": "open",
+    "title": "Kanbus watcher + app migration"
+  }
+}

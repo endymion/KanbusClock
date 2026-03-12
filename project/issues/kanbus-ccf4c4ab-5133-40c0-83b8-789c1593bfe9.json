@@ -1,0 +1,25 @@
+{
+  "id": "kanbus-ccf4c4ab-5133-40c0-83b8-789c1593bfe9",
+  "title": "React runtime + Storybook migration",
+  "description": "Move storybook-app runtime assets and build pipeline to KanbusClock.",
+  "type": "story",
+  "status": "closed",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "29494ac5-95a3-4f7a-81ef-0b0d5ca7f101",
+      "author": "ryan.porter",
+      "text": "Moved storybook-app into KanbusClock and preserved runtime build target (dist-pixoo-runtime). Updated app runtime asset path resolution to local repo.",
+      "created_at": "2026-03-12T00:09:58.339963Z"
+    }
+  ],
+  "created_at": "2026-03-12T00:03:36.889229Z",
+  "updated_at": "2026-03-12T00:10:14.561329Z",
+  "closed_at": "2026-03-12T00:10:14.561329Z",
+  "custom": {}
+}

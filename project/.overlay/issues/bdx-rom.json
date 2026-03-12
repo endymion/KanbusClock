@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:03:35.882Z",
+  "overlay_event_id": "66af4a06-6fbb-43b0-a3b9-6ffda8934a9b",
+  "overrides": null,
+  "issue": {
+    "id": "bdx-rom",
+    "title": "Beads epic",
+    "description": "",
+    "type": "epic",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": "dev@example.com",
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:03:35.880Z",
+    "updated_at": "2026-03-12T03:03:35.880Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

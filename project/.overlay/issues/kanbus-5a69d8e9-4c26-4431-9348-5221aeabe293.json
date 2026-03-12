@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:03:25.990Z",
+  "overlay_event_id": "d5f5c609-367c-40c8-ac70-7cab30ce76b6",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-5a69d8e9-4c26-4431-9348-5221aeabe293",
+    "title": "Hook create task",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:03:25.988433Z",
+    "updated_at": "2026-03-12T03:03:25.988433Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

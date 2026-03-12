@@ -1,0 +1,26 @@
+{
+  "overlay_ts": "2026-03-12T03:18:09.273Z",
+  "overlay_event_id": "7c68cd58-0bae-4575-83ef-e02849795744",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-left",
+    "title": "Title",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-02-11T00:00:00Z",
+    "updated_at": "2026-02-11T00:00:00Z",
+    "closed_at": null,
+    "custom": {
+      "project_label": "kanbus",
+      "source": "shared"
+    }
+  }
+}

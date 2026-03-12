@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "cf3d3cfe-140b-4a0d-9fd8-e15fd7664cb4",
+  "issue_id": "kanbus-ccf4c4ab-5133-40c0-83b8-789c1593bfe9",
+  "event_type": "issue_created",
+  "occurred_at": "2026-03-12T00:03:36.889Z",
+  "actor_id": "ryan.porter",
+  "payload": {
+    "assignee": null,
+    "description": "Move storybook-app runtime assets and build pipeline to KanbusClock.",
+    "issue_type": "story",
+    "labels": [],
+    "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+    "priority": 2,
+    "status": "open",
+    "title": "React runtime + Storybook migration"
+  }
+}

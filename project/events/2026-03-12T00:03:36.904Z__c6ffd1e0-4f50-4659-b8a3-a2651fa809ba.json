@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "c6ffd1e0-4f50-4659-b8a3-a2651fa809ba",
+  "issue_id": "kanbus-1843ea4a-5261-4cf1-88b0-28f7349c4db6",
+  "event_type": "issue_created",
+  "occurred_at": "2026-03-12T00:03:36.904Z",
+  "actor_id": "ryan.porter",
+  "payload": {
+    "assignee": null,
+    "description": "Document run commands and validate parity on device.",
+    "issue_type": "story",
+    "labels": [],
+    "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+    "priority": 2,
+    "status": "open",
+    "title": "Acceptance + docs"
+  }
+}

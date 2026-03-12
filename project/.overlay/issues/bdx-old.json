@@ -1,0 +1,30 @@
+{
+  "overlay_ts": "2026-03-12T03:17:59.795Z",
+  "overlay_event_id": "6081c5f9-2bc8-4286-b112-6243aca5efda",
+  "overrides": null,
+  "issue": {
+    "id": "bdx-old",
+    "title": "Beads-only Issue",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": "fixture",
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [
+      {
+        "id": "46d93eb9-dcb6-5bd9-8a56-c84187da70c6",
+        "author": "dev@example.com",
+        "text": "Comment from Kanbus",
+        "created_at": "2026-03-12T03:17:59.792038Z"
+      }
+    ],
+    "created_at": "2026-03-12T03:17:59.787262Z",
+    "updated_at": "2026-03-12T03:17:59.792038Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

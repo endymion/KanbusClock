@@ -1,0 +1,372 @@
+{
+  "built_at": "2026-03-12T02:25:17Z",
+  "file_mtimes": {
+    "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593.json": 1773274198.300522,
+    "kanbus-1843ea4a-5261-4cf1-88b0-28f7349c4db6.json": 1773275796.389061,
+    "kanbus-3aeef39c-03f2-4042-9bd2-47862b85ce80.json": 1773280814.040773,
+    "kanbus-4e02761d-c246-43cb-b364-335fececa27d.json": 1773274214.531859,
+    "kanbus-6e7258e3-77bb-4bc9-a833-34e9c5f7d3a9.json": 1773274214.523149,
+    "kanbus-a5007749-3901-48fc-96fb-7d23cb1a72d3.json": 1773276950.977856,
+    "kanbus-aa76e6ff-c5ab-4dbf-9c34-e372bec3bf62.json": 1773276950.798183,
+    "kanbus-adc25a9c-f611-4b0f-956e-73609032af4b.json": 1773274214.552772,
+    "kanbus-bc7ba0db-7318-44e1-bb54-b13bf7905845.json": 1773274214.569424,
+    "kanbus-c0a1836e-2b91-468b-94b5-a7571e461f86.json": 1773274214.541617,
+    "kanbus-ccf4c4ab-5133-40c0-83b8-789c1593bfe9.json": 1773274214.561449
+  },
+  "issues": [
+    {
+      "assignee": null,
+      "closed_at": null,
+      "comments": [],
+      "created_at": "2026-03-12T00:03:28.503484Z",
+      "creator": null,
+      "custom": {},
+      "dependencies": [],
+      "description": "Extract kanbus_clock into standalone multi-device-ready project with device-agnostic core and Pixoo adapter.",
+      "id": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+      "labels": [],
+      "parent": null,
+      "priority": 2,
+      "status": "in_progress",
+      "title": "KanbusClock extraction from PyPixoo",
+      "type": "epic",
+      "updated_at": "2026-03-12T00:09:58.300357Z"
+    },
+    {
+      "assignee": null,
+      "closed_at": null,
+      "comments": [
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:09:58.397972Z",
+          "id": "7c06721f-0c0e-4d4d-883b-ae63c792ffa6",
+          "text": "Validation complete in standalone repo: py_compile passes and migrated test suite passes (73 tests). Remaining work is manual device acceptance and docs polish."
+        },
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:36:06.993680Z",
+          "id": "7741568f-33c0-4340-89ec-62e09669333d",
+          "text": "Starting live acceptance run from standalone repo; launching kanbus-clock against real device and fixing any startup/runtime issues found."
+        },
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:36:36.388227Z",
+          "id": "56986fd2-a1ec-424a-a21b-05467b1fb39d",
+          "text": "Live run blocked by network reachability from this host: connect timeout to 192.168.0.23:80; 192.168.0.37 also unreachable. Standalone app launches until Pixoo connect step, then exits."
+        }
+      ],
+      "created_at": "2026-03-12T00:03:36.904112Z",
+      "creator": null,
+      "custom": {},
+      "dependencies": [],
+      "description": "Document run commands and validate parity on device.",
+      "id": "kanbus-1843ea4a-5261-4cf1-88b0-28f7349c4db6",
+      "labels": [],
+      "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+      "priority": 2,
+      "status": "in_progress",
+      "title": "Acceptance + docs",
+      "type": "story",
+      "updated_at": "2026-03-12T00:36:36.388227Z"
+    },
+    {
+      "assignee": null,
+      "closed_at": null,
+      "comments": [
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:53:08.148059Z",
+          "id": "77d05f4c-151d-43ac-ab18-eb0b52d49547",
+          "text": "Validation: py_compile passed for config/discovery/cli and full pytest suite passes (90 tests). Added dry-run scan smoke command with no-save-prompt. Stories ready for manual device acceptance."
+        },
+        {
+          "author": "unknown",
+          "created_at": "2026-03-12T00:55:51.041511Z",
+          "id": "84e27240-3d6a-46a9-ac30-007caa0d46c2",
+          "text": "Validation complete: uv run pytest -q => 90 passed; py_compile for config/discovery/cli succeeded. README and demos/README updated with run/scan config usage."
+        },
+        {
+          "author": "unknown",
+          "created_at": "2026-03-12T01:36:51.360020Z",
+          "id": "eee2b447-9c6b-4748-a106-6e8550437303",
+          "text": "Debugging follow-up from manual run: scan did not detect device and run crashed with connect timeout. Implementing hardening for scan diagnostics and graceful run connection failure handling."
+        },
+        {
+          "author": "unknown",
+          "created_at": "2026-03-12T01:39:23.112766Z",
+          "id": "3ca88060-c483-4193-b4c3-610b72574ab0",
+          "text": "Applied hardening: run now exits cleanly on connect timeout with actionable guidance (no traceback), scan now reports failure summaries and hints when no devices found. Added tests (92 passed). Awaiting your manual retest."
+        },
+        {
+          "author": "unknown",
+          "created_at": "2026-03-12T02:00:14.040524Z",
+          "id": "2d4ba070-28b5-4b47-b5e4-9fc347f09a93",
+          "text": "Additional scan hardening implemented after manual failure: probe now tries multiple commands and treats any Pixoo-style JSON as reachable; added --show-failures (HTTP-only details) for debugging. Tests now 93 passed."
+        }
+      ],
+      "created_at": "2026-03-12T00:50:38.856499Z",
+      "creator": null,
+      "custom": {},
+      "dependencies": [],
+      "description": "Add repo-local YAML config IP support for run command and a standalone device scan command with optional interactive save-to-config.",
+      "id": "kanbus-3aeef39c-03f2-4042-9bd2-47862b85ce80",
+      "labels": [],
+      "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+      "priority": 2,
+      "status": "in_progress",
+      "title": "YAML config + device scan for KanbusClock",
+      "type": "task",
+      "updated_at": "2026-03-12T02:00:14.040524Z"
+    },
+    {
+      "assignee": null,
+      "closed_at": "2026-03-12T00:10:14.531675Z",
+      "comments": [
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:03:46.175657Z",
+          "id": "5050d29d-f8ee-460e-bef8-bcf13aef5bf8",
+          "text": "Started runtime extraction: copying scene/transitions/layout/raster primitives from PyPixoo into kanbusclock.core."
+        },
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:09:58.371693Z",
+          "id": "312a3aa9-d348-44ec-aa9c-a5d2a1eee263",
+          "text": "Core extraction complete: migrated scene/transitions/layout/raster runtime modules into kanbusclock.core with internal import rewrites and local font assets."
+        }
+      ],
+      "created_at": "2026-03-12T00:03:36.864357Z",
+      "creator": null,
+      "custom": {},
+      "dependencies": [],
+      "description": "Move scene/raster/transitions/layout runtime from PyPixoo into kanbusclock.core.",
+      "id": "kanbus-4e02761d-c246-43cb-b364-335fececa27d",
+      "labels": [],
+      "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+      "priority": 2,
+      "status": "closed",
+      "title": "Core runtime extraction",
+      "type": "story",
+      "updated_at": "2026-03-12T00:10:14.531675Z"
+    },
+    {
+      "assignee": null,
+      "closed_at": "2026-03-12T00:10:14.522930Z",
+      "comments": [
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:03:46.168022Z",
+          "id": "8790c94f-5b9d-43ab-8ea8-3047853d1763",
+          "text": "Started scaffold: creating standalone package structure, pyproject, tests, and CI baseline."
+        },
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:09:58.357329Z",
+          "id": "09ae053b-ba99-44c2-b97f-1614f3c3fa3c",
+          "text": "Scaffold complete: initialized standalone repo, pyproject, package layout, CLI entrypoint, demo launcher, and CI workflow."
+        }
+      ],
+      "created_at": "2026-03-12T00:03:36.856380Z",
+      "creator": null,
+      "custom": {},
+      "dependencies": [],
+      "description": "Scaffold standalone KanbusClock repo with Python package, tests, and CI.",
+      "id": "kanbus-6e7258e3-77bb-4bc9-a833-34e9c5f7d3a9",
+      "labels": [],
+      "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+      "priority": 2,
+      "status": "closed",
+      "title": "Repo scaffold + packaging",
+      "type": "story",
+      "updated_at": "2026-03-12T00:10:14.522930Z"
+    },
+    {
+      "assignee": null,
+      "closed_at": null,
+      "comments": [
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:50:38.918309Z",
+          "id": "10d88136-c359-45bc-91ad-8658a7bd9fde",
+          "text": "Starting implementation: add standalone scan command, probe logic, listing, and interactive save-to-config flow."
+        },
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:53:08.140225Z",
+          "id": "cdccf696-b4e8-492d-aff4-92a2aa40a6df",
+          "text": "Implemented Story 2: added scan command with start-ip+count probing, text/json output, and interactive per-device save to YAML (last accepted wins)."
+        },
+        {
+          "author": "unknown",
+          "created_at": "2026-03-12T00:55:50.977722Z",
+          "id": "73771f41-5dc2-4317-9a64-89cde406cf6d",
+          "text": "Implemented Story 2: added scan command with start-ip+count probing, timeout control, text/json output, and interactive save-to-config flow (TTY only, last accepted IP wins). Added tests in tests/test_discovery.py and tests/test_cli_config_scan.py."
+        }
+      ],
+      "created_at": "2026-03-12T00:50:38.880122Z",
+      "creator": null,
+      "custom": {},
+      "dependencies": [],
+      "description": "Add scan command (start IP + count) listing reachable Pixoo devices; optionally prompt per found device to save as device.ip in YAML.",
+      "id": "kanbus-a5007749-3901-48fc-96fb-7d23cb1a72d3",
+      "labels": [],
+      "parent": "kanbus-3aeef39c-03f2-4042-9bd2-47862b85ce80",
+      "priority": 2,
+      "status": "in_progress",
+      "title": "Story 2: scan command + interactive save to config",
+      "type": "story",
+      "updated_at": "2026-03-12T00:55:50.977722Z"
+    },
+    {
+      "assignee": null,
+      "closed_at": null,
+      "comments": [
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:50:38.910098Z",
+          "id": "88547daf-aa75-4538-b949-16b9e2c413b2",
+          "text": "Starting implementation: add YAML config schema/loader, --config support, and run IP precedence resolution."
+        },
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:53:08.132193Z",
+          "id": "63610377-9cc8-4360-9565-24c678832b87",
+          "text": "Implemented Story 1: added YAML config module (version/device.ip), --config support, and run IP precedence CLI > config > env > default."
+        },
+        {
+          "author": "unknown",
+          "created_at": "2026-03-12T00:55:50.798041Z",
+          "id": "c77d8f83-3b7a-4ac8-8ede-849b481ee3c7",
+          "text": "Implemented Story 1: added kanbus-clock.yaml config loader, run --config support, and IP precedence (CLI > YAML > env > default). Added tests in tests/test_config.py and tests/test_cli_config_scan.py."
+        }
+      ],
+      "created_at": "2026-03-12T00:50:38.868131Z",
+      "creator": null,
+      "custom": {},
+      "dependencies": [],
+      "description": "Run command resolves IP via precedence: CLI --ip > YAML device.ip > env > default. Add --config path support.",
+      "id": "kanbus-aa76e6ff-c5ab-4dbf-9c34-e372bec3bf62",
+      "labels": [],
+      "parent": "kanbus-3aeef39c-03f2-4042-9bd2-47862b85ce80",
+      "priority": 2,
+      "status": "in_progress",
+      "title": "Story 1: YAML config loading + IP precedence in run",
+      "type": "story",
+      "updated_at": "2026-03-12T00:55:50.798041Z"
+    },
+    {
+      "assignee": null,
+      "closed_at": "2026-03-12T00:10:14.552654Z",
+      "comments": [
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:03:46.189377Z",
+          "id": "08a65591-c52e-4a82-b67f-64bfdb5251e0",
+          "text": "Started app migration: porting kanbus_clock orchestration + gossip watcher into kanbusclock.apps."
+        },
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:09:58.390003Z",
+          "id": "f713a7d5-3078-4969-9ca2-60275b4c6468",
+          "text": "App migration complete: moved kanbus_clock orchestration into kanbusclock.apps with standalone imports and runtime behavior parity on React path."
+        }
+      ],
+      "created_at": "2026-03-12T00:03:36.880332Z",
+      "creator": null,
+      "custom": {},
+      "dependencies": [],
+      "description": "Migrate kanbus clock orchestration, gossip watcher, and card rendering into kanbusclock.apps.",
+      "id": "kanbus-adc25a9c-f611-4b0f-956e-73609032af4b",
+      "labels": [],
+      "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+      "priority": 2,
+      "status": "closed",
+      "title": "Kanbus watcher + app migration",
+      "type": "story",
+      "updated_at": "2026-03-12T00:10:14.552654Z"
+    },
+    {
+      "assignee": null,
+      "closed_at": "2026-03-12T00:10:14.569318Z",
+      "comments": [
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:09:58.348313Z",
+          "id": "848b617c-1a70-45cf-ad12-bdfae907956a",
+          "text": "Phase C implemented: PyPixoo demos/kanbus_clock.py replaced with compatibility launcher that executes KanbusClock standalone app."
+        }
+      ],
+      "created_at": "2026-03-12T00:03:36.897082Z",
+      "creator": null,
+      "custom": {},
+      "dependencies": [],
+      "description": "Replace PyPixoo demos/kanbus_clock.py with thin launcher to KanbusClock.",
+      "id": "kanbus-bc7ba0db-7318-44e1-bb54-b13bf7905845",
+      "labels": [],
+      "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+      "priority": 2,
+      "status": "closed",
+      "title": "PyPixoo compatibility shim",
+      "type": "story",
+      "updated_at": "2026-03-12T00:10:14.569318Z"
+    },
+    {
+      "assignee": null,
+      "closed_at": "2026-03-12T00:10:14.541459Z",
+      "comments": [
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:03:46.182875Z",
+          "id": "58c8a235-5c60-499d-95e7-60366213c9ef",
+          "text": "Started Pixoo adapter: implementing frame sink + reconnect/rotation hook path for parity."
+        },
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:09:58.380868Z",
+          "id": "fdfb0934-86c9-4761-ba06-70abb87b0d1a",
+          "text": "Pixoo adapter complete: added kanbusclock.adapters.pixoo minimal HTTP adapter and integrated reconnect/rotation hooks via core PixooFrameSink."
+        }
+      ],
+      "created_at": "2026-03-12T00:03:36.872153Z",
+      "creator": null,
+      "custom": {},
+      "dependencies": [],
+      "description": "Implement Pixoo FrameSink adapter and reconnect/rotation behavior.",
+      "id": "kanbus-c0a1836e-2b91-468b-94b5-a7571e461f86",
+      "labels": [],
+      "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+      "priority": 2,
+      "status": "closed",
+      "title": "Pixoo adapter implementation",
+      "type": "story",
+      "updated_at": "2026-03-12T00:10:14.541459Z"
+    },
+    {
+      "assignee": null,
+      "closed_at": "2026-03-12T00:10:14.561329Z",
+      "comments": [
+        {
+          "author": "ryan.porter",
+          "created_at": "2026-03-12T00:09:58.339963Z",
+          "id": "29494ac5-95a3-4f7a-81ef-0b0d5ca7f101",
+          "text": "Moved storybook-app into KanbusClock and preserved runtime build target (dist-pixoo-runtime). Updated app runtime asset path resolution to local repo."
+        }
+      ],
+      "created_at": "2026-03-12T00:03:36.889229Z",
+      "creator": null,
+      "custom": {},
+      "dependencies": [],
+      "description": "Move storybook-app runtime assets and build pipeline to KanbusClock.",
+      "id": "kanbus-ccf4c4ab-5133-40c0-83b8-789c1593bfe9",
+      "labels": [],
+      "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+      "priority": 2,
+      "status": "closed",
+      "title": "React runtime + Storybook migration",
+      "type": "story",
+      "updated_at": "2026-03-12T00:10:14.561329Z"
+    }
+  ],
+  "reverse_deps": {},
+  "version": 1
+}

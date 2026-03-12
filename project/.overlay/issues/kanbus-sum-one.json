@@ -1,0 +1,26 @@
+{
+  "overlay_ts": "2026-03-12T03:18:40.344Z",
+  "overlay_event_id": "41ce625f-431b-4ab4-986c-9104b13e057c",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-sum-one",
+    "title": "Title",
+    "description": "",
+    "type": "task",
+    "status": "in_progress",
+    "priority": 2,
+    "assignee": "sam",
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-02-11T00:00:00Z",
+    "updated_at": "2026-03-12T03:18:40.341974Z",
+    "closed_at": null,
+    "custom": {
+      "project_label": "kanbus",
+      "source": "shared"
+    }
+  }
+}

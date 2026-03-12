@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T02:57:14.500Z",
+  "overlay_event_id": "4a55601c-9319-4bf2-82e6-9d0f672ac41a",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-d11fe79f-d502-4d44-8c8e-d840091d3f2a",
+    "title": "Plan launch",
+    "description": "",
+    "type": "epic",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T02:57:14.497274Z",
+    "updated_at": "2026-03-12T02:57:14.497274Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

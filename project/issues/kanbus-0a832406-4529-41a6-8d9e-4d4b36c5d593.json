@@ -1,0 +1,18 @@
+{
+  "id": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+  "title": "KanbusClock extraction from PyPixoo",
+  "description": "Extract kanbus_clock into standalone multi-device-ready project with device-agnostic core and Pixoo adapter.",
+  "type": "epic",
+  "status": "in_progress",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": null,
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-03-12T00:03:28.503484Z",
+  "updated_at": "2026-03-12T00:09:58.300357Z",
+  "closed_at": null,
+  "custom": {}
+}

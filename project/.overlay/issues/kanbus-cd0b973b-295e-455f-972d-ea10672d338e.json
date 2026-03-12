@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:18:32.505Z",
+  "overlay_event_id": "1786de0a-b3e3-4166-9fe0-d19a906f258c",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-cd0b973b-295e-455f-972d-ea10672d338e",
+    "title": "No hooks via env",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:18:32.502475Z",
+    "updated_at": "2026-03-12T03:18:32.502475Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

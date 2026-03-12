@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "e8e0bb53-cd82-4c08-94c4-64f4993516a3",
+  "issue_id": "kanbus-4e02761d-c246-43cb-b364-335fececa27d",
+  "event_type": "issue_created",
+  "occurred_at": "2026-03-12T00:03:36.864Z",
+  "actor_id": "ryan.porter",
+  "payload": {
+    "assignee": null,
+    "description": "Move scene/raster/transitions/layout runtime from PyPixoo into kanbusclock.core.",
+    "issue_type": "story",
+    "labels": [],
+    "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+    "priority": 2,
+    "status": "open",
+    "title": "Core runtime extraction"
+  }
+}

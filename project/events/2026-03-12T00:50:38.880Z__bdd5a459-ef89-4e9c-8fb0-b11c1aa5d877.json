@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "bdd5a459-ef89-4e9c-8fb0-b11c1aa5d877",
+  "issue_id": "kanbus-a5007749-3901-48fc-96fb-7d23cb1a72d3",
+  "event_type": "issue_created",
+  "occurred_at": "2026-03-12T00:50:38.880Z",
+  "actor_id": "ryan.porter",
+  "payload": {
+    "assignee": null,
+    "description": "Add scan command (start IP + count) listing reachable Pixoo devices; optionally prompt per found device to save as device.ip in YAML.",
+    "issue_type": "story",
+    "labels": [],
+    "parent": "kanbus-3aeef39c-03f2-4042-9bd2-47862b85ce80",
+    "priority": 2,
+    "status": "open",
+    "title": "Story 2: scan command + interactive save to config"
+  }
+}

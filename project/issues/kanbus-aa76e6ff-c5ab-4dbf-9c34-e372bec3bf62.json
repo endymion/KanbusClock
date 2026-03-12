@@ -1,0 +1,43 @@
+{
+  "id": "kanbus-aa76e6ff-c5ab-4dbf-9c34-e372bec3bf62",
+  "title": "Story 1: YAML config loading + IP precedence in run",
+  "description": "Run command resolves IP via precedence: CLI --ip > YAML device.ip > env > default. Add --config path support.",
+  "type": "story",
+  "status": "in_progress",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-3aeef39c-03f2-4042-9bd2-47862b85ce80",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "88547daf-aa75-4538-b949-16b9e2c413b2",
+      "author": "ryan.porter",
+      "text": "Starting implementation: add YAML config schema/loader, --config support, and run IP precedence resolution.",
+      "created_at": "2026-03-12T00:50:38.910098Z"
+    },
+    {
+      "id": "63610377-9cc8-4360-9565-24c678832b87",
+      "author": "ryan.porter",
+      "text": "Implemented Story 1: added YAML config module (version/device.ip), --config support, and run IP precedence CLI > config > env > default.",
+      "created_at": "2026-03-12T00:53:08.132193Z"
+    },
+    {
+      "id": "c77d8f83-3b7a-4ac8-8ede-849b481ee3c7",
+      "author": "unknown",
+      "text": "Implemented Story 1: added kanbus-clock.yaml config loader, run --config support, and IP precedence (CLI > YAML > env > default). Added tests in tests/test_config.py and tests/test_cli_config_scan.py.",
+      "created_at": "2026-03-12T00:55:50.798041Z"
+    },
+    {
+      "id": "6214b58b-dda1-41c1-a649-58164b59fbaa",
+      "author": "unknown",
+      "text": "Updated CLI docs: README now has quick start plus scan/run default behavior, and added AGENTS.md with canonical command usage and default precedence.",
+      "created_at": "2026-03-12T02:27:30.793408Z"
+    }
+  ],
+  "created_at": "2026-03-12T00:50:38.868131Z",
+  "updated_at": "2026-03-12T02:27:30.793408Z",
+  "closed_at": null,
+  "custom": {}
+}

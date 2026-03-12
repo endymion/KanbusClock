@@ -1,0 +1,55 @@
+{
+  "id": "kanbus-3aeef39c-03f2-4042-9bd2-47862b85ce80",
+  "title": "YAML config + device scan for KanbusClock",
+  "description": "Add repo-local YAML config IP support for run command and a standalone device scan command with optional interactive save-to-config.",
+  "type": "task",
+  "status": "in_progress",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "77d05f4c-151d-43ac-ab18-eb0b52d49547",
+      "author": "ryan.porter",
+      "text": "Validation: py_compile passed for config/discovery/cli and full pytest suite passes (90 tests). Added dry-run scan smoke command with no-save-prompt. Stories ready for manual device acceptance.",
+      "created_at": "2026-03-12T00:53:08.148059Z"
+    },
+    {
+      "id": "84e27240-3d6a-46a9-ac30-007caa0d46c2",
+      "author": "unknown",
+      "text": "Validation complete: uv run pytest -q => 90 passed; py_compile for config/discovery/cli succeeded. README and demos/README updated with run/scan config usage.",
+      "created_at": "2026-03-12T00:55:51.041511Z"
+    },
+    {
+      "id": "eee2b447-9c6b-4748-a106-6e8550437303",
+      "author": "unknown",
+      "text": "Debugging follow-up from manual run: scan did not detect device and run crashed with connect timeout. Implementing hardening for scan diagnostics and graceful run connection failure handling.",
+      "created_at": "2026-03-12T01:36:51.360020Z"
+    },
+    {
+      "id": "3ca88060-c483-4193-b4c3-610b72574ab0",
+      "author": "unknown",
+      "text": "Applied hardening: run now exits cleanly on connect timeout with actionable guidance (no traceback), scan now reports failure summaries and hints when no devices found. Added tests (92 passed). Awaiting your manual retest.",
+      "created_at": "2026-03-12T01:39:23.112766Z"
+    },
+    {
+      "id": "2d4ba070-28b5-4b47-b5e4-9fc347f09a93",
+      "author": "unknown",
+      "text": "Additional scan hardening implemented after manual failure: probe now tries multiple commands and treats any Pixoo-style JSON as reachable; added --show-failures (HTTP-only details) for debugging. Tests now 93 passed.",
+      "created_at": "2026-03-12T02:00:14.040524Z"
+    },
+    {
+      "id": "dfaceca9-6443-4217-805d-4b5bd9c2523a",
+      "author": "unknown",
+      "text": "Fixed runtime display regression: Pixoo adapter was encoding Draw/SendHttpGif PicData as hex instead of required base64. Patched adapter and added regression test (tests/test_pixoo_adapter.py). Also changed default run second hand to ON so liveness is obvious.",
+      "created_at": "2026-03-12T02:46:22.050746Z"
+    }
+  ],
+  "created_at": "2026-03-12T00:50:38.856499Z",
+  "updated_at": "2026-03-12T02:46:22.050746Z",
+  "closed_at": null,
+  "custom": {}
+}

@@ -1,0 +1,26 @@
+{
+  "overlay_ts": "2026-03-12T03:18:53.125Z",
+  "overlay_event_id": "279526de-25b4-4663-84e5-602b221afed6",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-epic01",
+    "title": "Title",
+    "description": "",
+    "type": "epic",
+    "status": "in_progress",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-02-11T00:00:00Z",
+    "updated_at": "2026-03-12T03:18:53.121846Z",
+    "closed_at": null,
+    "custom": {
+      "project_label": "kanbus",
+      "source": "shared"
+    }
+  }
+}

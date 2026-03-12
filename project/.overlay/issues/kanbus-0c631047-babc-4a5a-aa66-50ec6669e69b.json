@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:15:03.014Z",
+  "overlay_event_id": "62698a96-8ce3-4fd7-aa5a-f5771b8b0f84",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-0c631047-babc-4a5a-aa66-50ec6669e69b",
+    "title": "Test Issue",
+    "description": "Acceptance criteria:\n```gherkin\nFeature: Login\n  Scenario: Valid credentials\n    Given a registered user\n    When they log in\n    Then they see the dashboard\n```",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:15:03.012512Z",
+    "updated_at": "2026-03-12T03:15:03.012512Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

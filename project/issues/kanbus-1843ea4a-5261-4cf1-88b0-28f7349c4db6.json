@@ -1,0 +1,37 @@
+{
+  "id": "kanbus-1843ea4a-5261-4cf1-88b0-28f7349c4db6",
+  "title": "Acceptance + docs",
+  "description": "Document run commands and validate parity on device.",
+  "type": "story",
+  "status": "in_progress",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "7c06721f-0c0e-4d4d-883b-ae63c792ffa6",
+      "author": "ryan.porter",
+      "text": "Validation complete in standalone repo: py_compile passes and migrated test suite passes (73 tests). Remaining work is manual device acceptance and docs polish.",
+      "created_at": "2026-03-12T00:09:58.397972Z"
+    },
+    {
+      "id": "7741568f-33c0-4340-89ec-62e09669333d",
+      "author": "ryan.porter",
+      "text": "Starting live acceptance run from standalone repo; launching kanbus-clock against real device and fixing any startup/runtime issues found.",
+      "created_at": "2026-03-12T00:36:06.993680Z"
+    },
+    {
+      "id": "56986fd2-a1ec-424a-a21b-05467b1fb39d",
+      "author": "ryan.porter",
+      "text": "Live run blocked by network reachability from this host: connect timeout to 192.168.0.23:80; 192.168.0.37 also unreachable. Standalone app launches until Pixoo connect step, then exits.",
+      "created_at": "2026-03-12T00:36:36.388227Z"
+    }
+  ],
+  "created_at": "2026-03-12T00:03:36.904112Z",
+  "updated_at": "2026-03-12T00:36:36.388227Z",
+  "closed_at": null,
+  "custom": {}
+}

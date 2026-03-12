@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:15:35.391Z",
+  "overlay_event_id": "06e10b7c-c373-450e-9f73-45585dde1886",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-1fb0f359-8041-4c53-8e10-956e32816338",
+    "title": "Native deletable",
+    "description": "",
+    "type": "epic",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:15:35.388491Z",
+    "updated_at": "2026-03-12T03:15:35.388491Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

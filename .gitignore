@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+*.pyc
+storybook-app/node_modules/
+storybook-app/dist/
+storybook-app/dist-pixoo-runtime/

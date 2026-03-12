@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "dca1f6e9-219d-48e7-a42f-80da405bc68a",
+  "issue_id": "kanbus-bc7ba0db-7318-44e1-bb54-b13bf7905845",
+  "event_type": "issue_created",
+  "occurred_at": "2026-03-12T00:03:36.897Z",
+  "actor_id": "ryan.porter",
+  "payload": {
+    "assignee": null,
+    "description": "Replace PyPixoo demos/kanbus_clock.py with thin launcher to KanbusClock.",
+    "issue_type": "story",
+    "labels": [],
+    "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+    "priority": 2,
+    "status": "open",
+    "title": "PyPixoo compatibility shim"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:14:51.051Z",
+  "overlay_event_id": "a7de2d29-820c-4a96-ae86-bc394490f7d2",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-5ee5fe3f-5e9b-4bc8-9ac5-619a0abf0310",
+    "title": "Fix Login",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:14:51.048548Z",
+    "updated_at": "2026-03-12T03:14:51.048548Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

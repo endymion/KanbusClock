@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:02:53.338Z",
+  "overlay_event_id": "fc12d4e3-faa2-459f-8a25-656a9e7a78dd",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-0942a6f2-2b9f-4a5d-8d83-c87264dd82bf",
+    "title": "Test Issue",
+    "description": "```python\ndef broken(: pass\n```",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:02:53.336571Z",
+    "updated_at": "2026-03-12T03:02:53.336571Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

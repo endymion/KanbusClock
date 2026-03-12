@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:15:37.607Z",
+  "overlay_event_id": "2e8bb680-576a-43a7-b67d-2e1b85884a4f",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-22c6a7f8-23b4-4897-8d02-5d3ba8d4f0c0",
+    "title": "Implement OAuth2 flow",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:15:37.604740Z",
+    "updated_at": "2026-03-12T03:15:37.604740Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

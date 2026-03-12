@@ -1,0 +1,26 @@
+{
+  "overlay_ts": "2026-03-12T03:18:41.455Z",
+  "overlay_event_id": "44fe3ed0-c316-4599-9229-a58e5d93f0f5",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-0e2b2744-98ca-4d1c-a3e1-706f38ca4bda",
+    "title": "Fix login bug",
+    "description": "Bug in login",
+    "type": "bug",
+    "status": "open",
+    "priority": 1,
+    "assignee": "dev@example.com",
+    "creator": null,
+    "parent": "kanbus-epic01",
+    "labels": [
+      "auth",
+      "urgent"
+    ],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:18:41.453137Z",
+    "updated_at": "2026-03-12T03:18:41.453137Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

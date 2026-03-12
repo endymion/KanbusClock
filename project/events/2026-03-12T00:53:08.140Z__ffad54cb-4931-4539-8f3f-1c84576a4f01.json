@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "event_id": "ffad54cb-4931-4539-8f3f-1c84576a4f01",
+  "issue_id": "kanbus-a5007749-3901-48fc-96fb-7d23cb1a72d3",
+  "event_type": "comment_added",
+  "occurred_at": "2026-03-12T00:53:08.140Z",
+  "actor_id": "ryan.porter",
+  "payload": {
+    "comment_author": "ryan.porter",
+    "comment_id": "cdccf696-b4e8-492d-aff4-92a2aa40a6df"
+  }
+}

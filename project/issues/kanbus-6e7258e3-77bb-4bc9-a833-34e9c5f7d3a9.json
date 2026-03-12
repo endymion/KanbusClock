@@ -1,0 +1,31 @@
+{
+  "id": "kanbus-6e7258e3-77bb-4bc9-a833-34e9c5f7d3a9",
+  "title": "Repo scaffold + packaging",
+  "description": "Scaffold standalone KanbusClock repo with Python package, tests, and CI.",
+  "type": "story",
+  "status": "closed",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "8790c94f-5b9d-43ab-8ea8-3047853d1763",
+      "author": "ryan.porter",
+      "text": "Started scaffold: creating standalone package structure, pyproject, tests, and CI baseline.",
+      "created_at": "2026-03-12T00:03:46.168022Z"
+    },
+    {
+      "id": "09ae053b-ba99-44c2-b97f-1614f3c3fa3c",
+      "author": "ryan.porter",
+      "text": "Scaffold complete: initialized standalone repo, pyproject, package layout, CLI entrypoint, demo launcher, and CI workflow.",
+      "created_at": "2026-03-12T00:09:58.357329Z"
+    }
+  ],
+  "created_at": "2026-03-12T00:03:36.856380Z",
+  "updated_at": "2026-03-12T00:10:14.522930Z",
+  "closed_at": "2026-03-12T00:10:14.522930Z",
+  "custom": {}
+}

@@ -1,0 +1,8 @@
+{
+  "op": "delete",
+  "project": "kanbus",
+  "id": "kanbus-c",
+  "event_id": null,
+  "ts": "2026-03-12T03:18:28.888Z",
+  "ttl_s": 86400
+}

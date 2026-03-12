@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "event_id": "6d6ebe57-3be0-4cc0-9d88-2f611a956dee",
+  "issue_id": "kanbus-c0a1836e-2b91-468b-94b5-a7571e461f86",
+  "event_type": "state_transition",
+  "occurred_at": "2026-03-12T00:03:46.148Z",
+  "actor_id": "ryan.porter",
+  "payload": {
+    "from_status": "open",
+    "to_status": "in_progress"
+  }
+}

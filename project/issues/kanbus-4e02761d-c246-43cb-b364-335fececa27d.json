@@ -1,0 +1,31 @@
+{
+  "id": "kanbus-4e02761d-c246-43cb-b364-335fececa27d",
+  "title": "Core runtime extraction",
+  "description": "Move scene/raster/transitions/layout runtime from PyPixoo into kanbusclock.core.",
+  "type": "story",
+  "status": "closed",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "5050d29d-f8ee-460e-bef8-bcf13aef5bf8",
+      "author": "ryan.porter",
+      "text": "Started runtime extraction: copying scene/transitions/layout/raster primitives from PyPixoo into kanbusclock.core.",
+      "created_at": "2026-03-12T00:03:46.175657Z"
+    },
+    {
+      "id": "312a3aa9-d348-44ec-aa9c-a5d2a1eee263",
+      "author": "ryan.porter",
+      "text": "Core extraction complete: migrated scene/transitions/layout/raster runtime modules into kanbusclock.core with internal import rewrites and local font assets.",
+      "created_at": "2026-03-12T00:09:58.371693Z"
+    }
+  ],
+  "created_at": "2026-03-12T00:03:36.864357Z",
+  "updated_at": "2026-03-12T00:10:14.531675Z",
+  "closed_at": "2026-03-12T00:10:14.531675Z",
+  "custom": {}
+}

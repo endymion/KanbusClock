@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T03:18:07.408Z",
+  "overlay_event_id": "67976861-e402-49f6-8394-7e7693f19cad",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-83491f2c-8119-4521-8f82-652ee0a42fb5",
+    "title": "Test Issue",
+    "description": "This is just plain text with no code blocks.\nIt should pass validation without any issues.",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T03:18:07.405934Z",
+    "updated_at": "2026-03-12T03:18:07.405934Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}
