@@ -1,3 +1,5 @@
 version: 1
 device:
-  ip: 192.168.0.23
+  ip: 192.168.0.18
+run:
+  upside_down: true

@@ -1,14 +1,15 @@
 {
-  "built_at": "2026-03-12T02:25:17Z",
+  "built_at": "2026-03-12T05:16:25Z",
   "file_mtimes": {
     "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593.json": 1773274198.300522,
     "kanbus-1843ea4a-5261-4cf1-88b0-28f7349c4db6.json": 1773275796.389061,
-    "kanbus-3aeef39c-03f2-4042-9bd2-47862b85ce80.json": 1773280814.040773,
+    "kanbus-3aeef39c-03f2-4042-9bd2-47862b85ce80.json": 1773283582.051151,
     "kanbus-4e02761d-c246-43cb-b364-335fececa27d.json": 1773274214.531859,
     "kanbus-6e7258e3-77bb-4bc9-a833-34e9c5f7d3a9.json": 1773274214.523149,
-    "kanbus-a5007749-3901-48fc-96fb-7d23cb1a72d3.json": 1773276950.977856,
-    "kanbus-aa76e6ff-c5ab-4dbf-9c34-e372bec3bf62.json": 1773276950.798183,
+    "kanbus-a5007749-3901-48fc-96fb-7d23cb1a72d3.json": 1773282443.638467,
+    "kanbus-aa76e6ff-c5ab-4dbf-9c34-e372bec3bf62.json": 1773282450.793561,
     "kanbus-adc25a9c-f611-4b0f-956e-73609032af4b.json": 1773274214.552772,
+    "kanbus-b37771b1-e56d-43cc-8db5-0b9a6fb4235c.json": 1773289857.241988,
     "kanbus-bc7ba0db-7318-44e1-bb54-b13bf7905845.json": 1773274214.569424,
     "kanbus-c0a1836e-2b91-468b-94b5-a7571e461f86.json": 1773274214.541617,
     "kanbus-ccf4c4ab-5133-40c0-83b8-789c1593bfe9.json": 1773274214.561449
@@ -102,6 +103,12 @@
           "created_at": "2026-03-12T02:00:14.040524Z",
           "id": "2d4ba070-28b5-4b47-b5e4-9fc347f09a93",
           "text": "Additional scan hardening implemented after manual failure: probe now tries multiple commands and treats any Pixoo-style JSON as reachable; added --show-failures (HTTP-only details) for debugging. Tests now 93 passed."
+        },
+        {
+          "author": "unknown",
+          "created_at": "2026-03-12T02:46:22.050746Z",
+          "id": "dfaceca9-6443-4217-805d-4b5bd9c2523a",
+          "text": "Fixed runtime display regression: Pixoo adapter was encoding Draw/SendHttpGif PicData as hex instead of required base64. Patched adapter and added regression test (tests/test_pixoo_adapter.py). Also changed default run second hand to ON so liveness is obvious."
         }
       ],
       "created_at": "2026-03-12T00:50:38.856499Z",
@@ -116,7 +123,7 @@
       "status": "in_progress",
       "title": "YAML config + device scan for KanbusClock",
       "type": "task",
-      "updated_at": "2026-03-12T02:00:14.040524Z"
+      "updated_at": "2026-03-12T02:46:22.050746Z"
     },
     {
       "assignee": null,
@@ -201,6 +208,18 @@
           "created_at": "2026-03-12T00:55:50.977722Z",
           "id": "73771f41-5dc2-4317-9a64-89cde406cf6d",
           "text": "Implemented Story 2: added scan command with start-ip+count probing, timeout control, text/json output, and interactive save-to-config flow (TTY only, last accepted IP wins). Added tests in tests/test_discovery.py and tests/test_cli_config_scan.py."
+        },
+        {
+          "author": "unknown",
+          "created_at": "2026-03-12T02:27:16.280065Z",
+          "id": "55abe90b-baf3-4b3b-a935-e5b721e6e317",
+          "text": "Improved scan UX defaults so plain  works without extra flags: local subnet start (x.y.z.1), count=254, timeout=350ms, workers=32, plus parallel progress output. Added tests and validated live discovery on 192.168.0.23."
+        },
+        {
+          "author": "unknown",
+          "created_at": "2026-03-12T02:27:23.638334Z",
+          "id": "578b14ac-4733-438f-b266-f4e9cbb3d9da",
+          "text": "Improved scan UX defaults so plain scan works without extra flags: local subnet start (x.y.z.1), count=254, timeout=350ms, workers=32, and parallel progress output. Added tests and validated live discovery on 192.168.0.23."
         }
       ],
       "created_at": "2026-03-12T00:50:38.880122Z",
@@ -215,7 +234,7 @@
       "status": "in_progress",
       "title": "Story 2: scan command + interactive save to config",
       "type": "story",
-      "updated_at": "2026-03-12T00:55:50.977722Z"
+      "updated_at": "2026-03-12T02:27:23.638334Z"
     },
     {
       "assignee": null,
@@ -238,6 +257,12 @@
           "created_at": "2026-03-12T00:55:50.798041Z",
           "id": "c77d8f83-3b7a-4ac8-8ede-849b481ee3c7",
           "text": "Implemented Story 1: added kanbus-clock.yaml config loader, run --config support, and IP precedence (CLI > YAML > env > default). Added tests in tests/test_config.py and tests/test_cli_config_scan.py."
+        },
+        {
+          "author": "unknown",
+          "created_at": "2026-03-12T02:27:30.793408Z",
+          "id": "6214b58b-dda1-41c1-a649-58164b59fbaa",
+          "text": "Updated CLI docs: README now has quick start plus scan/run default behavior, and added AGENTS.md with canonical command usage and default precedence."
         }
       ],
       "created_at": "2026-03-12T00:50:38.868131Z",
@@ -252,7 +277,7 @@
       "status": "in_progress",
       "title": "Story 1: YAML config loading + IP precedence in run",
       "type": "story",
-      "updated_at": "2026-03-12T00:55:50.798041Z"
+      "updated_at": "2026-03-12T02:27:30.793408Z"
     },
     {
       "assignee": null,
@@ -284,6 +309,37 @@
       "title": "Kanbus watcher + app migration",
       "type": "story",
       "updated_at": "2026-03-12T00:10:14.552654Z"
+    },
+    {
+      "assignee": null,
+      "closed_at": null,
+      "comments": [
+        {
+          "author": "unknown",
+          "created_at": "2026-03-12T02:56:24.739844Z",
+          "id": "801be395-12c6-4c3a-a1ca-65291a949207",
+          "text": "Patched Pixoo frame push path to use incrementing PicID per frame (instead of fixed 0), plus base64 PicData. Started clock upside-down with second hand ON for live validation."
+        },
+        {
+          "author": "unknown",
+          "created_at": "2026-03-12T04:30:57.241752Z",
+          "id": "e9e888b9-718c-4a01-91d1-f307fc0e391e",
+          "text": "Smoothing experiment started after checkpoint commit: increased runtime supersample factor (3 -> 4) and reduced default minute hand thickness (2 -> 1.5). Rebuilt runtime assets and restarted clock upside-down on 192.168.0.23 for visual validation."
+        }
+      ],
+      "created_at": "2026-03-12T02:54:20.676743Z",
+      "creator": null,
+      "custom": {},
+      "dependencies": [],
+      "description": "Clock displays but second/minute hands can stall. Need runtime frame refresh to advance continuously in KanbusClock.",
+      "id": "kanbus-b37771b1-e56d-43cc-8db5-0b9a6fb4235c",
+      "labels": [],
+      "parent": "kanbus-0a832406-4529-41a6-8d9e-4d4b36c5d593",
+      "priority": 2,
+      "status": "in_progress",
+      "title": "React clock hands stall (second/minute not advancing)",
+      "type": "bug",
+      "updated_at": "2026-03-12T04:30:57.241752Z"
     },
     {
       "assignee": null,

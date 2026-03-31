@@ -16,10 +16,16 @@
       "author": "unknown",
       "text": "Patched Pixoo frame push path to use incrementing PicID per frame (instead of fixed 0), plus base64 PicData. Started clock upside-down with second hand ON for live validation.",
       "created_at": "2026-03-12T02:56:24.739844Z"
+    },
+    {
+      "id": "e9e888b9-718c-4a01-91d1-f307fc0e391e",
+      "author": "unknown",
+      "text": "Smoothing experiment started after checkpoint commit: increased runtime supersample factor (3 -> 4) and reduced default minute hand thickness (2 -> 1.5). Rebuilt runtime assets and restarted clock upside-down on 192.168.0.23 for visual validation.",
+      "created_at": "2026-03-12T04:30:57.241752Z"
     }
   ],
   "created_at": "2026-03-12T02:54:20.676743Z",
-  "updated_at": "2026-03-12T02:56:24.739844Z",
+  "updated_at": "2026-03-12T04:30:57.241752Z",
   "closed_at": null,
   "custom": {}
 }

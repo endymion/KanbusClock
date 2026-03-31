@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T14:36:54.116Z",
+  "overlay_event_id": "ebaf9bae-46b9-44d1-9171-9955283eb59f",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-48454149-e4c8-4768-96a0-c81a457e96e9",
+    "title": "Native task",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": "kanbus-e071d52e-1078-4b03-a360-ac851418f65e",
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T14:36:54.111558Z",
+    "updated_at": "2026-03-12T14:36:54.111558Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

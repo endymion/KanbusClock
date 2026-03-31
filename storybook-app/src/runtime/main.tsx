@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 
 import { Clock, type ClockProps } from "../components/Clock";
 import { PIXOO_SIZE } from "../pixoo";
-import { radixDark, radixLight } from "../radixColors";
+import { radixDark, radixLight, type RadixBand } from "../radixColors";
 
 declare global {
   interface Window {
@@ -47,18 +47,18 @@ const STRING_KEYS: Array<keyof ClockProps> = [
   "markerMode",
 ];
 
-function defaultClockProps(theme: "dark" | "light"): ClockProps {
+function defaultClockProps(theme: "dark" | "light", clockBand: RadixBand): ClockProps {
   const radix = theme === "light" ? radixLight : radixDark;
   return {
     showSecondHand: false,
     markerMode: "dot12",
-    faceColor: theme === "light" ? radix("sand", 8) : "#000000",
-    markerColor: radix("bronze", 7),
-    topMarkerColor: radix("bronze", 8),
-    hourHandColor: radix("bronze", 10),
-    minuteHandColor: radix("bronze", 11),
-    secondHandColor: radix("bronze", 6),
-    centerDotColor: radix("bronze", 7),
+    faceColor: theme === "light" ? radix(clockBand, 8) : "#000000",
+    markerColor: radix(clockBand, 7),
+    topMarkerColor: radix(clockBand, 8),
+    hourHandColor: radix(clockBand, 10),
+    minuteHandColor: radix(clockBand, 11),
+    secondHandColor: radix(clockBand, 6),
+    centerDotColor: radix(clockBand, 7),
     hourLength: 20,
     minuteLength: 27,
     secondLength: 30,
@@ -71,7 +71,7 @@ function defaultClockProps(theme: "dark" | "light"): ClockProps {
     topMarkerTickThickness: 2,
     quarterMarkerTickThickness: 2,
     hourHandThickness: 2,
-    minuteHandThickness: 2,
+    minuteHandThickness: 1.5,
     secondHandThickness: 1,
     centerDotRadius: 1,
     faceFade: 1.0,
@@ -132,12 +132,30 @@ function normalizeTheme(raw: unknown, fallback: "dark" | "light"): "dark" | "lig
   return fallback;
 }
 
+function normalizeClockBand(raw: unknown, fallback: RadixBand): RadixBand {
+  const normalized = typeof raw === "string" ? raw.trim().toLowerCase() : "";
+  if (
+    normalized === "sand" ||
+    normalized === "bronze" ||
+    normalized === "blue" ||
+    normalized === "red" ||
+    normalized === "yellow" ||
+    normalized === "indigo" ||
+    normalized === "plum"
+  ) {
+    return normalized;
+  }
+  return fallback;
+}
+
 function buildClockPropsFromRaw(
   raw: Record<string, unknown>,
   fallbackTheme: "dark" | "light",
-): { props: ClockProps; theme: "dark" | "light" } {
+  fallbackBand: RadixBand,
+): { props: ClockProps; theme: "dark" | "light"; clockBand: RadixBand } {
   const theme = normalizeTheme(raw.theme, fallbackTheme);
-  const props: ClockProps = { ...defaultClockProps(theme) };
+  const clockBand = normalizeClockBand(raw.clockBand, fallbackBand);
+  const props: ClockProps = { ...defaultClockProps(theme, clockBand) };
 
   for (const key of NUMBER_KEYS) {
     const parsed = parseNumberUnknown(raw[key]);
@@ -158,16 +176,16 @@ function buildClockPropsFromRaw(
     props.showSecondHand = showSecondHand;
   }
 
-  return { props, theme };
+  return { props, theme, clockBand };
 }
 
-function parseClockPropsFromQuery(): ClockProps {
+function parseClockRuntimeFromQuery(): { props: ClockProps; theme: "dark" | "light"; clockBand: RadixBand } {
   const params = new URLSearchParams(window.location.search);
   const raw: Record<string, unknown> = {};
   for (const [key, value] of params.entries()) {
     raw[key] = value;
   }
-  return buildClockPropsFromRaw(raw, "dark").props;
+  return buildClockPropsFromRaw(raw, "dark", "bronze");
 }
 
 function markReadySoon(): void {
@@ -187,12 +205,9 @@ function bootstrap(): void {
       throw new Error("Missing #root element");
     }
     const root = createRoot(rootEl);
-    const initialProps = parseClockPropsFromQuery();
-    const initialTheme = normalizeTheme(
-      new URLSearchParams(window.location.search).get("theme"),
-      "dark",
-    );
-    let activeTheme: "dark" | "light" = initialTheme;
+    const initial = parseClockRuntimeFromQuery();
+    let activeTheme: "dark" | "light" = initial.theme;
+    let activeClockBand: RadixBand = initial.clockBand;
 
     const renderClock = (clockProps: ClockProps): void => {
       root.render(
@@ -209,10 +224,11 @@ function bootstrap(): void {
       );
     };
 
-    renderClock(initialProps);
+    renderClock(initial.props);
     window.__pixooApplyClockArgs = async (raw: Record<string, unknown>) => {
-      const next = buildClockPropsFromRaw(raw, activeTheme);
+      const next = buildClockPropsFromRaw(raw, activeTheme, activeClockBand);
       activeTheme = next.theme;
+      activeClockBand = next.clockBand;
       renderClock(next.props);
       await new Promise<void>((resolve) => {
         requestAnimationFrame(() => {

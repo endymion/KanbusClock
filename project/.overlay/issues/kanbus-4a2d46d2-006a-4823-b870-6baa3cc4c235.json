@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T16:26:43.026Z",
+  "overlay_event_id": "3d5b65ad-66e5-48a1-9ef1-2adb71211d04",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-4a2d46d2-006a-4823-b870-6baa3cc4c235",
+    "title": "Implement feature",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T16:26:43.022870Z",
+    "updated_at": "2026-03-12T16:26:43.022870Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

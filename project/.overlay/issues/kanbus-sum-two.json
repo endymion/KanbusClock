@@ -1,6 +1,6 @@
 {
-  "overlay_ts": "2026-03-12T03:18:40.351Z",
-  "overlay_event_id": "3573475e-6317-45a7-95c1-0881ec4e655a",
+  "overlay_ts": "2026-03-12T16:26:32.601Z",
+  "overlay_event_id": "0cedaf61-4cbf-427c-bd21-da4edad47db4",
   "overrides": null,
   "issue": {
     "id": "kanbus-sum-two",
@@ -16,7 +16,7 @@
     "dependencies": [],
     "comments": [],
     "created_at": "2026-02-11T00:00:00Z",
-    "updated_at": "2026-03-12T03:18:40.349678Z",
+    "updated_at": "2026-03-12T16:26:32.598423Z",
     "closed_at": null,
     "custom": {
       "project_label": "kanbus",

@@ -1,6 +1,6 @@
 {
-  "overlay_ts": "2026-03-12T03:17:58.972Z",
-  "overlay_event_id": "56edd933-c969-4f0f-ba74-f6752133ec50",
+  "overlay_ts": "2026-03-12T16:25:41.933Z",
+  "overlay_event_id": "f61ba6f4-8f4a-4c83-a8af-216ee967d245",
   "overrides": null,
   "issue": {
     "id": "kanbus-delete",
@@ -15,8 +15,8 @@
     "labels": [],
     "dependencies": [],
     "comments": [],
-    "created_at": "2026-03-12T03:17:58.963157Z",
-    "updated_at": "2026-03-12T03:17:58.970479Z",
+    "created_at": "2026-03-12T16:25:41.925164Z",
+    "updated_at": "2026-03-12T16:25:41.931457Z",
     "closed_at": null,
     "custom": {
       "project_label": "kanbus",

@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T14:36:10.668Z",
+  "overlay_event_id": "75ae10ec-de8c-4edf-8e58-df1db7c3138e",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-f0f81cc0-e97e-4790-acd4-24e2be2beb18",
+    "title": "Test Issue",
+    "description": "```plantuml\nthis is not valid plantuml\n```",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T14:36:10.666121Z",
+    "updated_at": "2026-03-12T14:36:10.666121Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

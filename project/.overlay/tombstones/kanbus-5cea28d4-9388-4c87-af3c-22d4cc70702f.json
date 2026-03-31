@@ -1,0 +1,8 @@
+{
+  "op": "delete",
+  "project": "kanbus",
+  "id": "kanbus-5cea28d4-9388-4c87-af3c-22d4cc70702f",
+  "event_id": "5bb0a4b4-b523-4518-a9ba-86be00ad1d1d",
+  "ts": "2026-03-12T16:26:19.597Z",
+  "ttl_s": 86400
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "event_id": "d94e3b72-677b-4106-a73a-4302eae9ff83",
+  "issue_id": "kanbus-308bfc0f-9a69-4944-86a1-f9ee06d7aca0",
+  "event_type": "issue_created",
+  "occurred_at": "2026-03-12T05:17:06.942Z",
+  "actor_id": "unknown",
+  "payload": {
+    "assignee": null,
+    "description": "Change CLI default theme to dark; preserve existing auto system theme behavior when explicitly set.",
+    "issue_type": "story",
+    "labels": [],
+    "parent": "kanbus-5bd690a8-6bde-4583-8f8d-3a1bb7a780d2",
+    "priority": 2,
+    "status": "open",
+    "title": "Story A: dark default theme while preserving --theme auto"
+  }
+}

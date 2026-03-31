@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T16:25:32.835Z",
+  "overlay_event_id": "bea9bb18-d63b-422f-a7af-0ad1f497b95b",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-ba91a15f-4fcf-4476-bb1c-756ea36bc93e",
+    "title": "No validate",
+    "description": "",
+    "type": "not-a-real-type",
+    "status": "open",
+    "priority": 250,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T16:25:32.831675Z",
+    "updated_at": "2026-03-12T16:25:32.831675Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

@@ -17,6 +17,7 @@ src/kanbusclock/apps/__init__.py
 src/kanbusclock/apps/kanbus_clock.py
 src/kanbusclock/core/__init__.py
 src/kanbusclock/core/buffer.py
+src/kanbusclock/core/clock_band.py
 src/kanbusclock/core/color.py
 src/kanbusclock/core/compositor.py
 src/kanbusclock/core/font_profiles.py
@@ -29,7 +30,9 @@ src/kanbusclock/core/scene_components.py
 src/kanbusclock/core/scenes.py
 src/kanbusclock/core/transitions.py
 tests/test_cli_config_scan.py
+tests/test_clock_band.py
 tests/test_config.py
 tests/test_discovery.py
 tests/test_kanbus_clock.py
+tests/test_pixoo_adapter.py
 tests/test_raster.py

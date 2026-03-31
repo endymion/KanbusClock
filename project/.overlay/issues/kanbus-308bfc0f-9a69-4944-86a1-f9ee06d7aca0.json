@@ -1,0 +1,48 @@
+{
+  "overlay_ts": "2026-03-12T14:26:15.043Z",
+  "overlay_event_id": "3e0754cb-81fe-47ae-9f8f-b0629d8137d4",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-308bfc0f-9a69-4944-86a1-f9ee06d7aca0",
+    "title": "Story A: dark default theme while preserving --theme auto",
+    "description": "Change CLI default theme to dark; preserve existing auto system theme behavior when explicitly set.",
+    "type": "story",
+    "status": "in_progress",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": "kanbus-5bd690a8-6bde-4583-8f8d-3a1bb7a780d2",
+    "labels": [],
+    "dependencies": [],
+    "comments": [
+      {
+        "id": "2ca65ccb-b0b7-4d3e-817d-9b8e94c4e206",
+        "author": "unknown",
+        "text": "Started implementation: updating CLI/theme defaults and wiring app arguments.",
+        "created_at": "2026-03-12T05:17:22.549492Z"
+      },
+      {
+        "id": "8c343135-63ac-434d-aac8-439632ec5ccc",
+        "author": "unknown",
+        "text": "Parser/config update complete: default theme is now dark; --theme auto behavior preserved; CLI wiring updated in both entrypoints.",
+        "created_at": "2026-03-12T05:22:53.006208Z"
+      },
+      {
+        "id": "e78c1d7e-c069-4da5-beb4-b2219f207575",
+        "author": "unknown",
+        "text": "Validation passed for theme-default changes via shared test run (86 passed). Waiting manual runtime verification before closing.",
+        "created_at": "2026-03-12T05:22:59.497339Z"
+      },
+      {
+        "id": "089181f6-5aab-4859-b912-2a391b2a1eb1",
+        "author": "unknown",
+        "text": "Implemented: theme default remains dark in both entrypoints, with --theme auto preserved. Added validation coverage and all targeted tests passed.",
+        "created_at": "2026-03-12T14:26:15.041536Z"
+      }
+    ],
+    "created_at": "2026-03-12T05:17:06.941873Z",
+    "updated_at": "2026-03-12T14:26:15.041536Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

@@ -1432,8 +1432,15 @@ def test_build_parser_defaults_auto_info_seconds_30():
     args = parser.parse_args([])
     assert args.auto_info_seconds == 30.0
     assert args.theme_check_seconds == 5.0
+    assert args.clock_band_check_seconds == 60.0
     assert not hasattr(args, "event_source")
-    assert args.theme == "auto"
+    assert args.theme == "dark"
+    assert args.night_shift is True
+    assert args.clock_band is None
+    assert args.day_band == "sand"
+    assert args.night_band == "bronze"
+    assert args.latitude is None
+    assert args.longitude is None
     assert args.react_clock is True
     assert args.upside_down is False
     assert not hasattr(args, "storybook_iframe")
@@ -1650,6 +1657,92 @@ def test_theme_monitor_loop_noop_for_explicit_mode():
     assert elapsed < 0.1
 
 
+def test_clock_band_monitor_loop_updates_band_and_calls_callback(monkeypatch):
+    module = _load_demo_module()
+    decisions = iter(
+        [
+            SimpleNamespace(band="sand", source="tz_seasonal"),
+            SimpleNamespace(band="bronze", source="tz_seasonal"),
+            SimpleNamespace(band="bronze", source="tz_seasonal"),
+        ]
+    )
+    monkeypatch.setattr(module, "resolve_clock_band", lambda **kwargs: next(decisions))
+    seen: list[str] = []
+
+    async def _run():
+        stop_event = asyncio.Event()
+        task = asyncio.create_task(
+            module._clock_band_monitor_loop(
+                enabled=True,
+                day_band="sand",
+                night_band="bronze",
+                latitude=None,
+                longitude=None,
+                check_seconds=1.0,
+                stop_event=stop_event,
+                on_band_change=seen.append,
+            )
+        )
+        await asyncio.sleep(2.2)
+        stop_event.set()
+        await asyncio.wait_for(task, timeout=1.0)
+
+    asyncio.run(_run())
+    assert seen == ["bronze"]
+
+
+def test_clock_band_monitor_loop_noop_for_explicit_mode():
+    module = _load_demo_module()
+
+    async def _run():
+        stop_event = asyncio.Event()
+        started = time.monotonic()
+        await module._clock_band_monitor_loop(
+            enabled=False,
+            day_band="sand",
+            night_band="bronze",
+            latitude=None,
+            longitude=None,
+            check_seconds=1.0,
+            stop_event=stop_event,
+            on_band_change=None,
+        )
+        return time.monotonic() - started
+
+    elapsed = asyncio.run(_run())
+    assert elapsed < 0.1
+
+
+def test_resolve_initial_clock_band_prefers_explicit_override():
+    module = _load_demo_module()
+    decision, monitor = module._resolve_initial_clock_band(
+        clock_band="bronze",
+        night_shift=True,
+        day_band="sand",
+        night_band="bronze",
+        latitude=None,
+        longitude=None,
+    )
+    assert decision.band == "bronze"
+    assert decision.source == "explicit"
+    assert monitor is False
+
+
+def test_resolve_initial_clock_band_no_night_shift_uses_fixed_day():
+    module = _load_demo_module()
+    decision, monitor = module._resolve_initial_clock_band(
+        clock_band=None,
+        night_shift=False,
+        day_band="sand",
+        night_band="bronze",
+        latitude=None,
+        longitude=None,
+    )
+    assert decision.band == "sand"
+    assert decision.source == "fixed_day"
+    assert monitor is False
+
+
 def test_event_from_gossip_envelope_classifies_created_transition_and_comment():
     module = _load_demo_module()
     created_issue = {
@@ -1810,14 +1903,18 @@ def test_react_clock_scene_includes_theme_query(monkeypatch):
         runtime_base_url="http://127.0.0.1:1234/runtime.html",
         show_second_hand=False,
         theme="light",
+        clock_band="sand",
         refresh_fps=5,
     )
     scene._render_clock_sync(0.0)
     assert "theme=light" in captured["url"]
+    assert "clockBand=sand" in captured["url"]
     assert "second=0.000" in captured["url"]
     scene.set_theme("dark")
+    scene.set_clock_band("bronze")
     scene._render_clock_sync(0.0)
     assert "theme=dark" in captured["url"]
+    assert "clockBand=bronze" in captured["url"]
 
 
 def test_react_clock_scene_frame_bucket_uses_refresh_fps():
@@ -1826,6 +1923,7 @@ def test_react_clock_scene_frame_bucket_uses_refresh_fps():
         runtime_base_url="http://127.0.0.1:1234/runtime.html",
         show_second_hand=False,
         theme="dark",
+        clock_band="bronze",
         refresh_fps=5,
     )
     assert scene._frame_bucket(0.19) == 0
@@ -1844,6 +1942,7 @@ def test_react_clock_scene_start_fails_fast_when_renderer_missing_render(monkeyp
         runtime_base_url="http://127.0.0.1:1234/runtime.html",
         show_second_hand=False,
         theme="dark",
+        clock_band="bronze",
         refresh_fps=5,
     )
     with pytest.raises(RuntimeError, match="missing render\\(\\)"):

@@ -10,6 +10,7 @@ from kanbusclock.apps.kanbus_clock import run
 from kanbusclock.config import (
     DEFAULT_CONFIG_PATH,
     resolve_ip,
+    resolve_run_settings,
     resolve_scan_start_ip,
     write_config_ip,
 )
@@ -23,22 +24,41 @@ def build_parser() -> argparse.ArgumentParser:
     run_p = sub.add_parser("run", help="Run kanbus clock")
     run_p.add_argument("--ip", default=None)
     run_p.add_argument("--config", default=str(DEFAULT_CONFIG_PATH))
-    run_p.add_argument("--fps", type=int, default=5)
-    run_p.add_argument("--transition-ms", type=int, default=1200)
-    run_p.add_argument("--root", default=".")
-    run_p.add_argument("--auto-info-seconds", type=float, default=30.0)
-    run_p.add_argument("--history-file", default=str(Path("~/.pypixoo/kanbus_clock_history").expanduser()))
-    run_p.add_argument("--theme", choices=("auto", "dark", "light"), default="auto")
-    run_p.add_argument("--theme-check-seconds", type=float, default=5.0)
-    run_p.add_argument("--react-clock", action=argparse.BooleanOptionalAction, default=True)
-    run_p.add_argument("--react-second-hand", action=argparse.BooleanOptionalAction, default=True)
-    run_p.add_argument("--react-frame-workers", type=int, default=2)
+    run_p.add_argument("--fps", type=int, default=None)
+    run_p.add_argument("--transition-ms", type=int, default=None)
+    run_p.add_argument("--root", default=None)
+    run_p.add_argument("--auto-info-seconds", type=float, default=None)
+    run_p.add_argument("--history-file", default=None)
+    run_p.add_argument("--theme", choices=("auto", "dark", "light"), default=None)
+    run_p.add_argument("--theme-check-seconds", type=float, default=None)
+    run_p.add_argument("--night-shift", action=argparse.BooleanOptionalAction, default=None)
+    run_p.add_argument(
+        "--clock-band",
+        choices=("auto", "sand", "bronze", "blue", "red", "yellow", "indigo", "plum"),
+        default=None,
+    )
+    run_p.add_argument(
+        "--day-band",
+        choices=("sand", "bronze", "blue", "red", "yellow", "indigo", "plum"),
+        default=None,
+    )
+    run_p.add_argument(
+        "--night-band",
+        choices=("sand", "bronze", "blue", "red", "yellow", "indigo", "plum"),
+        default=None,
+    )
+    run_p.add_argument("--latitude", type=float, default=None)
+    run_p.add_argument("--longitude", type=float, default=None)
+    run_p.add_argument("--clock-band-check-seconds", type=float, default=None)
+    run_p.add_argument("--react-clock", action=argparse.BooleanOptionalAction, default=None)
+    run_p.add_argument("--react-second-hand", action=argparse.BooleanOptionalAction, default=None)
+    run_p.add_argument("--react-frame-workers", type=int, default=None)
     group = run_p.add_mutually_exclusive_group()
     group.add_argument("--upside-down", dest="upside_down", action="store_true")
     group.add_argument("--right-side-up", dest="upside_down", action="store_false")
-    run_p.set_defaults(upside_down=False)
-    run_p.add_argument("--debug", action="store_true")
-    run_p.add_argument("--no-repl", action="store_true")
+    run_p.set_defaults(upside_down=None)
+    run_p.add_argument("--debug", action=argparse.BooleanOptionalAction, default=None)
+    run_p.add_argument("--no-repl", action="store_true", default=None)
 
     scan_p = sub.add_parser("scan", help="Scan for reachable Pixoo devices")
     scan_p.add_argument("--start-ip", default=None)
@@ -132,24 +152,56 @@ def main() -> None:
             cli_ip=args.ip,
             config_path=config_path,
         )
+        run_settings = resolve_run_settings(
+            cli_values={
+                "fps": args.fps,
+                "transition_ms": args.transition_ms,
+                "root": args.root,
+                "auto_info_seconds": args.auto_info_seconds,
+                "history_file": args.history_file,
+                "theme": args.theme,
+                "theme_check_seconds": args.theme_check_seconds,
+                "night_shift": args.night_shift,
+                "clock_band": args.clock_band,
+                "day_band": args.day_band,
+                "night_band": args.night_band,
+                "latitude": args.latitude,
+                "longitude": args.longitude,
+                "clock_band_check_seconds": args.clock_band_check_seconds,
+                "react_clock": args.react_clock,
+                "react_second_hand": args.react_second_hand,
+                "react_frame_workers": args.react_frame_workers,
+                "upside_down": args.upside_down,
+                "debug": args.debug,
+                "no_repl": args.no_repl,
+            },
+            config_path=config_path,
+        )
         print(f"kanbus-clock run: using ip={ip} (source={source})")
         try:
             asyncio.run(
                 run(
                     ip=ip,
-                    fps=max(1, args.fps),
-                    transition_ms=max(1, args.transition_ms),
-                    root=Path(args.root).expanduser().resolve(),
-                    auto_info_seconds=max(0.1, args.auto_info_seconds),
-                    history_file=Path(args.history_file).expanduser(),
-                    theme=str(args.theme),
-                    theme_check_seconds=max(1.0, args.theme_check_seconds),
-                    react_clock=bool(args.react_clock),
-                    react_second_hand=bool(args.react_second_hand),
-                    react_frame_workers=max(1, args.react_frame_workers),
-                    upside_down=bool(args.upside_down),
-                    debug=bool(args.debug),
-                    no_repl=bool(args.no_repl),
+                    fps=max(1, int(run_settings["fps"])),
+                    transition_ms=max(1, int(run_settings["transition_ms"])),
+                    root=Path(str(run_settings["root"])).expanduser().resolve(),
+                    auto_info_seconds=max(0.1, float(run_settings["auto_info_seconds"])),
+                    history_file=Path(str(run_settings["history_file"])).expanduser(),
+                    theme=str(run_settings["theme"]),
+                    theme_check_seconds=max(1.0, float(run_settings["theme_check_seconds"])),
+                    night_shift=bool(run_settings["night_shift"]),
+                    clock_band=run_settings["clock_band"],
+                    day_band=str(run_settings["day_band"]),
+                    night_band=str(run_settings["night_band"]),
+                    latitude=run_settings["latitude"],
+                    longitude=run_settings["longitude"],
+                    clock_band_check_seconds=max(1.0, float(run_settings["clock_band_check_seconds"])),
+                    react_clock=bool(run_settings["react_clock"]),
+                    react_second_hand=bool(run_settings["react_second_hand"]),
+                    react_frame_workers=max(1, int(run_settings["react_frame_workers"])),
+                    upside_down=bool(run_settings["upside_down"]),
+                    debug=bool(run_settings["debug"]),
+                    no_repl=bool(run_settings["no_repl"]),
                 )
             )
         except SystemExit:

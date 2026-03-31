@@ -1,6 +1,6 @@
 {
-  "overlay_ts": "2026-03-12T03:18:56.428Z",
-  "overlay_event_id": "e336fcd7-dfe3-4ae5-bffd-97a5a75ba58b",
+  "overlay_ts": "2026-03-12T16:26:48.108Z",
+  "overlay_event_id": "90a75209-b557-4b37-8633-fa17b748add5",
   "overrides": null,
   "issue": {
     "id": "kanbus-dup",
@@ -16,14 +16,14 @@
     "dependencies": [],
     "comments": [
       {
-        "id": "adee82d0-6959-4821-8d79-23f1854e1596",
+        "id": "4fa44a2f-4da4-4fa4-ae74-d332d5ae839b",
         "author": "dev@example.com",
         "text": "Dup keyword",
-        "created_at": "2026-03-12T03:18:56.426570Z"
+        "created_at": "2026-03-12T16:26:48.106234Z"
       }
     ],
     "created_at": "2026-02-11T00:00:00Z",
-    "updated_at": "2026-03-12T03:18:56.426570Z",
+    "updated_at": "2026-03-12T16:26:48.106234Z",
     "closed_at": null,
     "custom": {
       "project_label": "kanbus",

@@ -1,6 +1,6 @@
 {
-  "overlay_ts": "2026-03-12T03:18:11.495Z",
-  "overlay_event_id": "ea874f22-286e-4fb1-8535-d876a1a7d7a3",
+  "overlay_ts": "2026-03-12T16:25:54.150Z",
+  "overlay_event_id": "2c9ede31-edfb-4087-af04-1cc1145da9bd",
   "overrides": null,
   "issue": {
     "id": "bdx-parent.1",
@@ -20,8 +20,8 @@
       }
     ],
     "comments": [],
-    "created_at": "2026-03-12T03:18:11.492279Z",
-    "updated_at": "2026-03-12T03:18:11.492279Z",
+    "created_at": "2026-03-12T16:25:54.146356Z",
+    "updated_at": "2026-03-12T16:25:54.146356Z",
     "closed_at": null,
     "custom": {}
   }

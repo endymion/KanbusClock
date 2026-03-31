@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T16:26:20.591Z",
+  "overlay_event_id": "0bf010f9-a322-48d9-8dee-a8b130d681d7",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-461171bd-da78-4857-bce6-c129f0fd1647",
+    "title": "Child Task",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": "kanbus-parent",
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T16:26:20.588934Z",
+    "updated_at": "2026-03-12T16:26:20.588934Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

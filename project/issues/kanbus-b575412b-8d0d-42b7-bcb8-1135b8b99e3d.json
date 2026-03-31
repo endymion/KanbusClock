@@ -1,0 +1,37 @@
+{
+  "id": "kanbus-b575412b-8d0d-42b7-bcb8-1135b8b99e3d",
+  "title": "Run YAML parity with CLI env YAML precedence",
+  "description": "Implement run-option YAML support for all run flags with precedence CLI > env > YAML > defaults; update docs/tests and set tracked kanbus-clock.yaml upside_down default.",
+  "type": "story",
+  "status": "in_progress",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-5bd690a8-6bde-4583-8f8d-3a1bb7a780d2",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "6faeb505-5b91-4a54-86f6-6f7911ba62b1",
+      "author": "unknown",
+      "text": "Implemented run config schema support for all run options and wired precedence: CLI > env > YAML > defaults. Also updated IP precedence to CLI > env > YAML > default.",
+      "created_at": "2026-03-12T14:38:05.540813Z"
+    },
+    {
+      "id": "301864fe-8536-45b2-bbab-5df7902a8fea",
+      "author": "unknown",
+      "text": "Validation complete: uv run python -m py_compile src/kanbusclock/apps/kanbus_clock.py and uv run pytest tests/test_config.py tests/test_cli_config_scan.py tests/test_kanbus_clock.py -q (99 passed).",
+      "created_at": "2026-03-12T14:38:05.546828Z"
+    },
+    {
+      "id": "741b35e8-65f6-45fa-9cd7-5484ad2def8d",
+      "author": "unknown",
+      "text": "Updated docs (README/AGENTS) with run YAML schema, env variable mapping, precedence rules, and upside-down default config example.",
+      "created_at": "2026-03-12T14:38:05.548536Z"
+    }
+  ],
+  "created_at": "2026-03-12T14:34:01.389993Z",
+  "updated_at": "2026-03-12T14:38:05.548536Z",
+  "closed_at": null,
+  "custom": {}
+}

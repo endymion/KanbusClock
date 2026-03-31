@@ -32,6 +32,8 @@ def test_run_uses_config_ip_when_no_cli_ip(monkeypatch, tmp_path: Path):
 
     cli.main()
     assert called["ip"] == "192.168.0.66"
+    assert called["theme"] == "dark"
+    assert called["upside_down"] is False
 
 
 def test_run_cli_ip_overrides_config(monkeypatch, tmp_path: Path):
@@ -59,6 +61,103 @@ def test_run_cli_ip_overrides_config(monkeypatch, tmp_path: Path):
 
     cli.main()
     assert called["ip"] == "192.168.0.77"
+
+
+def test_run_env_ip_overrides_config(monkeypatch, tmp_path: Path):
+    cfg = tmp_path / "kanbus-clock.yaml"
+    cfg.write_text("version: 1\ndevice:\n  ip: 192.168.0.66\n", encoding="utf-8")
+
+    called: dict = {}
+
+    async def _fake_run(**kwargs):
+        called.update(kwargs)
+
+    monkeypatch.setattr(cli, "run", _fake_run)
+    monkeypatch.setenv("PIXOO_DEVICE_IP", "192.168.0.88")
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "kanbus-clock",
+            "run",
+            "--config",
+            str(cfg),
+            "--no-repl",
+        ],
+    )
+
+    cli.main()
+    assert called["ip"] == "192.168.0.88"
+
+
+def test_run_env_overrides_yaml_for_run_options(monkeypatch, tmp_path: Path):
+    cfg = tmp_path / "kanbus-clock.yaml"
+    cfg.write_text(
+        "version: 1\n"
+        "device:\n"
+        "  ip: 192.168.0.66\n"
+        "run:\n"
+        "  theme: dark\n"
+        "  upside_down: true\n",
+        encoding="utf-8",
+    )
+
+    called: dict = {}
+
+    async def _fake_run(**kwargs):
+        called.update(kwargs)
+
+    monkeypatch.setattr(cli, "run", _fake_run)
+    monkeypatch.setenv("KANBUS_CLOCK_THEME", "auto")
+    monkeypatch.setenv("KANBUS_CLOCK_UPSIDE_DOWN", "false")
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "kanbus-clock",
+            "run",
+            "--config",
+            str(cfg),
+            "--no-repl",
+        ],
+    )
+
+    cli.main()
+    assert called["theme"] == "auto"
+    assert called["upside_down"] is False
+
+
+def test_run_cli_overrides_env_and_yaml(monkeypatch, tmp_path: Path):
+    cfg = tmp_path / "kanbus-clock.yaml"
+    cfg.write_text(
+        "version: 1\n"
+        "device:\n"
+        "  ip: 192.168.0.66\n"
+        "run:\n"
+        "  theme: dark\n",
+        encoding="utf-8",
+    )
+
+    called: dict = {}
+
+    async def _fake_run(**kwargs):
+        called.update(kwargs)
+
+    monkeypatch.setattr(cli, "run", _fake_run)
+    monkeypatch.setenv("KANBUS_CLOCK_THEME", "auto")
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "kanbus-clock",
+            "run",
+            "--config",
+            str(cfg),
+            "--theme",
+            "light",
+            "--no-repl",
+        ],
+    )
+
+    cli.main()
+    assert called["theme"] == "light"
 
 
 def test_scan_lists_found_and_does_not_call_run(monkeypatch, capsys):

@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T16:25:50.061Z",
+  "overlay_event_id": "0784c7e2-f6d8-4dd1-a622-d6019cea52bc",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-c9d18e1d-c6a3-4bfa-b10c-0dec0248c894",
+    "title": "Test Issue",
+    "description": "```d2\na -> b\n```",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T16:25:50.058986Z",
+    "updated_at": "2026-03-12T16:25:50.058986Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

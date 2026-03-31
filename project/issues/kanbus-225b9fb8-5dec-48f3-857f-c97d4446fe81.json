@@ -1,0 +1,31 @@
+{
+  "id": "kanbus-225b9fb8-5dec-48f3-857f-c97d4446fe81",
+  "title": "Story B: clock-band auto switch sand day / bronze night",
+  "description": "Add --clock-band auto with day/night band selection, CLI overrides, and runtime monitor updates for clock face only.",
+  "type": "story",
+  "status": "in_progress",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": "kanbus-5bd690a8-6bde-4583-8f8d-3a1bb7a780d2",
+  "labels": [],
+  "dependencies": [],
+  "comments": [
+    {
+      "id": "46327b0e-f3d2-4bb0-bce4-3c9fddba5fc7",
+      "author": "unknown",
+      "text": "Started implementation: adding clock-band resolver module, runtime monitor, and React runtime args.",
+      "created_at": "2026-03-12T05:17:22.551142Z"
+    },
+    {
+      "id": "ac68f89b-fba4-4f56-be47-9514041ff30b",
+      "author": "unknown",
+      "text": "Runtime integration complete: added --clock-band/--day-band/--night-band/lat/lon, resolver module, React clockBand query propagation, and auto band monitor loop for clock face only.",
+      "created_at": "2026-03-12T05:22:53.006169Z"
+    }
+  ],
+  "created_at": "2026-03-12T05:17:06.945498Z",
+  "updated_at": "2026-03-12T05:22:53.006169Z",
+  "closed_at": null,
+  "custom": {}
+}

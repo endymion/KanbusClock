@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "event_id": "fb4ac6dd-3724-47e3-b4bb-035a491e35d2",
+  "issue_id": "kanbus-225b9fb8-5dec-48f3-857f-c97d4446fe81",
+  "event_type": "comment_added",
+  "occurred_at": "2026-03-12T05:17:22.551Z",
+  "actor_id": "unknown",
+  "payload": {
+    "comment_author": "unknown",
+    "comment_id": "46327b0e-f3d2-4bb0-bce4-3c9fddba5fc7"
+  }
+}

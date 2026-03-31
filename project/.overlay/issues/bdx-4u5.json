@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T14:36:46.002Z",
+  "overlay_event_id": "2a0e1cd9-fcfe-40cf-ba26-5ace7bed707e",
+  "overrides": null,
+  "issue": {
+    "id": "bdx-4u5",
+    "title": "Beads hook task",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": "dev@example.com",
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T14:36:45.998660Z",
+    "updated_at": "2026-03-12T14:36:45.998660Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

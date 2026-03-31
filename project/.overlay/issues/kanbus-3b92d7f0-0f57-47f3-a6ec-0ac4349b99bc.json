@@ -1,0 +1,23 @@
+{
+  "overlay_ts": "2026-03-12T14:36:11.655Z",
+  "overlay_event_id": "ab6b7ff3-b114-463c-b083-644c209ba38a",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-3b92d7f0-0f57-47f3-a6ec-0ac4349b99bc",
+    "title": "Test Issue",
+    "description": "```plantuml\n@startuml\nAlice -> Bob: Hi\n@enduml\n```",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T14:36:11.652989Z",
+    "updated_at": "2026-03-12T14:36:11.652989Z",
+    "closed_at": null,
+    "custom": {}
+  }
+}

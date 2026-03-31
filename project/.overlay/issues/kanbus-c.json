@@ -1,6 +1,6 @@
 {
-  "overlay_ts": "2026-03-12T03:18:28.868Z",
-  "overlay_event_id": "2ca92223-f11d-4acc-ab67-68aace1183d2",
+  "overlay_ts": "2026-03-12T16:26:20.417Z",
+  "overlay_event_id": "9985e7cc-e677-449d-baae-5b6d60bf1dbf",
   "overrides": null,
   "issue": {
     "id": "kanbus-c",
@@ -16,14 +16,14 @@
     "dependencies": [],
     "comments": [
       {
-        "id": "f415f9f0-2284-476e-bee4-8edf360f8abe",
+        "id": "c2ed693f-9bb9-4cb7-8f9f-29c9cb9c9091",
         "author": "dev@example.com",
         "text": "child note",
-        "created_at": "2026-03-12T03:18:28.866109Z"
+        "created_at": "2026-03-12T16:26:20.415525Z"
       }
     ],
     "created_at": "2026-02-11T00:00:00Z",
-    "updated_at": "2026-03-12T03:18:28.866109Z",
+    "updated_at": "2026-03-12T16:26:20.415525Z",
     "closed_at": null,
     "custom": {
       "project_label": "kanbus",

@@ -1,6 +1,6 @@
 {
-  "overlay_ts": "2026-03-12T03:18:11.622Z",
-  "overlay_event_id": "08bb31b8-09c7-4671-80b6-d9f3102d3b85",
+  "overlay_ts": "2026-03-12T16:25:54.265Z",
+  "overlay_event_id": "5058cb72-ac79-425d-9138-44e144184cc1",
   "overrides": null,
   "issue": {
     "id": "bdx-blocked",
@@ -15,8 +15,8 @@
     "labels": [],
     "dependencies": [],
     "comments": [],
-    "created_at": "2026-03-12T03:18:11.612779Z",
-    "updated_at": "2026-03-12T03:18:11.618189Z",
+    "created_at": "2026-03-12T16:25:54.257154Z",
+    "updated_at": "2026-03-12T16:25:54.262102Z",
     "closed_at": null,
     "custom": {
       "beads_owner": "dev@example.com"

@@ -1,0 +1,26 @@
+{
+  "overlay_ts": "2026-03-12T14:36:42.098Z",
+  "overlay_event_id": "8b7d63cb-a16f-4d6b-8fed-0190070120ad",
+  "overrides": null,
+  "issue": {
+    "id": "kanbus-0f4074fe-7a39-47a4-81a4-f2b09906f345",
+    "title": "Standalone Task",
+    "description": "",
+    "type": "task",
+    "status": "open",
+    "priority": 2,
+    "assignee": null,
+    "creator": null,
+    "parent": null,
+    "labels": [],
+    "dependencies": [],
+    "comments": [],
+    "created_at": "2026-03-12T14:36:42.061852Z",
+    "updated_at": "2026-03-12T14:36:42.096400Z",
+    "closed_at": null,
+    "custom": {
+      "project_label": "kanbus",
+      "source": "shared"
+    }
+  }
+}

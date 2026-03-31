@@ -1,6 +1,6 @@
 {
-  "overlay_ts": "2026-03-12T03:18:40.242Z",
-  "overlay_event_id": "95b1b2b6-9900-495b-8bfe-a890a1e904bd",
+  "overlay_ts": "2026-03-12T16:26:32.480Z",
+  "overlay_event_id": "3931e392-b94d-438c-aaa1-eb62574ea1ec",
   "overrides": null,
   "issue": {
     "id": "kanbus-id-one",
@@ -16,8 +16,8 @@
     "dependencies": [],
     "comments": [],
     "created_at": "2026-02-11T00:00:00Z",
-    "updated_at": "2026-03-12T03:18:40.239698Z",
-    "closed_at": "2026-03-12T03:18:40.239698Z",
+    "updated_at": "2026-03-12T16:26:32.474508Z",
+    "closed_at": "2026-03-12T16:26:32.474508Z",
     "custom": {
       "project_label": "kanbus",
       "source": "shared"

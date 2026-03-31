@@ -1,0 +1,18 @@
+{
+  "id": "kanbus-5bd690a8-6bde-4583-8f8d-3a1bb7a780d2",
+  "title": "Adaptive clock band day/night + dark-default theme",
+  "description": "Keep system theme auto support but make dark default; add auto clock-band switching (sand day, bronze night) with CLI overrides and sunrise/sunset + timezone seasonal fallback.",
+  "type": "epic",
+  "status": "open",
+  "priority": 2,
+  "assignee": null,
+  "creator": null,
+  "parent": null,
+  "labels": [],
+  "dependencies": [],
+  "comments": [],
+  "created_at": "2026-03-12T05:17:02.146736Z",
+  "updated_at": "2026-03-12T05:17:02.146736Z",
+  "closed_at": null,
+  "custom": {}
+}
