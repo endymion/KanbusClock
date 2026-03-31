@@ -42,6 +42,7 @@ from PIL import Image
 
 from kanbusclock.adapters.pixoo import PixooDevice
 from kanbusclock.core.buffer import Buffer
+from kanbusclock.core.clock_band import ClockBandDecision, SUPPORTED_BANDS, normalize_band, resolve_clock_band
 from kanbusclock.core.color import parse_color
 from kanbusclock.core.font_render import measure_text as measure_scene_text
 from kanbusclock.core.info_dsl import BorderConfig, InfoLayout, TableCell, TableRow, TextRow, TextSpan, TextStyle
@@ -57,6 +58,7 @@ DEFAULT_RUNTIME_ASSETS = (
     Path(__file__).resolve().parents[3] / "storybook-app" / "dist-pixoo-runtime"
 )
 DEFAULT_THEME_CHECK_SECONDS = 5.0
+DEFAULT_CLOCK_BAND_CHECK_SECONDS = 60.0
 DEFAULT_ROTATION_GUARD_SECONDS = 30.0
 _FILENAME_TS_RE = re.compile(
     r"^(?P<ts>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z)__"
@@ -158,6 +160,94 @@ async def _theme_monitor_loop(
         else:
             pending = None
         next_wait = interval
+
+
+async def _clock_band_monitor_loop(
+    *,
+    enabled: bool,
+    day_band: str,
+    night_band: str,
+    latitude: Optional[float],
+    longitude: Optional[float],
+    check_seconds: float,
+    stop_event: asyncio.Event,
+    on_band_change: Optional[Callable[[str], None]] = None,
+) -> None:
+    if not enabled:
+        return
+    interval = max(1.0, check_seconds)
+    decision = await asyncio.to_thread(
+        resolve_clock_band,
+        mode="auto",
+        day_band=day_band,
+        night_band=night_band,
+        latitude=latitude,
+        longitude=longitude,
+    )
+    last_band = decision.band
+    while not stop_event.is_set():
+        try:
+            await asyncio.wait_for(stop_event.wait(), timeout=interval)
+            break
+        except asyncio.TimeoutError:
+            pass
+        next_decision = await asyncio.to_thread(
+            resolve_clock_band,
+            mode="auto",
+            day_band=day_band,
+            night_band=night_band,
+            latitude=latitude,
+            longitude=longitude,
+        )
+        if next_decision.band != last_band:
+            print(
+                f"clock band change: {last_band} -> {next_decision.band} "
+                f"(source={next_decision.source})"
+            )
+            if on_band_change is not None:
+                on_band_change(next_decision.band)
+            last_band = next_decision.band
+
+
+def _resolve_initial_clock_band(
+    *,
+    clock_band: Optional[str],
+    night_shift: bool,
+    day_band: str,
+    night_band: str,
+    latitude: Optional[float],
+    longitude: Optional[float],
+) -> tuple[ClockBandDecision, bool]:
+    override = (clock_band or "").strip().lower() if clock_band is not None else ""
+    if override:
+        if override == "auto":
+            print(
+                "kanbus-watch: `--clock-band auto` is deprecated; "
+                "use `--night-shift` with --day-band/--night-band."
+            )
+        else:
+            return (
+                resolve_clock_band(
+                    mode=override,
+                    day_band=day_band,
+                    night_band=night_band,
+                    latitude=latitude,
+                    longitude=longitude,
+                ),
+                False,
+            )
+    if not night_shift:
+        return ClockBandDecision(band=normalize_band(day_band), source="fixed_day"), False
+    return (
+        resolve_clock_band(
+            mode="auto",
+            day_band=day_band,
+            night_band=night_band,
+            latitude=latitude,
+            longitude=longitude,
+        ),
+        True,
+    )
 
 
 def _desired_rotation_mode(upside_down: bool) -> int:
@@ -279,7 +369,7 @@ class _RuntimeFrameRenderer:
         self._browser = self._playwright.chromium.launch(headless=True)
         self._context = self._browser.new_context(
             viewport={"width": 64, "height": 64},
-            device_scale_factor=3,
+            device_scale_factor=4,
         )
         self._page = self._context.new_page()
         self._closed = False
@@ -419,7 +509,7 @@ def _runtime_screenshot_to_buffer(screenshot_bytes: bytes) -> Buffer:
     img = Image.open(io.BytesIO(screenshot_bytes)).convert("RGB")
     if img.size != (64, 64):
         img = img.resize((64, 64), Image.Resampling.BOX)
-    pixels = img.get_flattened_data()
+    pixels = img.getdata()
     flat = tuple(channel for pixel in pixels for channel in pixel)
     return Buffer(width=64, height=64, data=flat)
 
@@ -443,12 +533,14 @@ class ReactClockScene:
         runtime_base_url: str,
         show_second_hand: bool,
         theme: str,
+        clock_band: str,
         refresh_fps: int = 5,
         frame_workers: int = DEFAULT_FRAME_WORKERS,
     ) -> None:
         self._runtime_base_url = runtime_base_url
         self._show_second_hand = show_second_hand
         self._theme = theme
+        self._clock_band = normalize_band(clock_band)
         self._refresh_fps = max(1, int(refresh_fps))
         self._cache: _CachedFrame | None = None
         self._cache_lock = threading.Lock()
@@ -471,6 +563,7 @@ class ReactClockScene:
                 "second": f"{second_float:.3f}",
                 "showSecondHand": self._show_second_hand,
                 "theme": self._theme,
+                "clockBand": self._clock_band,
             },
         )
         try:
@@ -566,7 +659,16 @@ class ReactClockScene:
         if next_theme == self._theme:
             return
         self._theme = next_theme
-        self._cache = None
+        with self._cache_lock:
+            self._cache = None
+
+    def set_clock_band(self, band: str) -> None:
+        next_band = normalize_band(band)
+        if next_band == self._clock_band:
+            return
+        self._clock_band = next_band
+        with self._cache_lock:
+            self._cache = None
 
 
 @dataclass(frozen=True)
@@ -3005,14 +3107,46 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--theme",
         choices=("auto", "dark", "light"),
-        default="auto",
-        help="Color theme for clock and cards (default: auto)",
+        default="dark",
+        help="Color theme for clock and cards (default: dark)",
     )
     parser.add_argument(
         "--theme-check-seconds",
         type=float,
         default=DEFAULT_THEME_CHECK_SECONDS,
         help="How often auto theme mode re-checks system appearance (default: 5s)",
+    )
+    parser.add_argument(
+        "--night-shift",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Enable day/night clock band switching (default: on)",
+    )
+    parser.add_argument(
+        "--clock-band",
+        choices=("auto",) + SUPPORTED_BANDS,
+        default=None,
+        help="Explicit fixed clock color band override; disables night-shift",
+    )
+    parser.add_argument(
+        "--day-band",
+        choices=SUPPORTED_BANDS,
+        default="sand",
+        help="Clock band during daytime when --clock-band auto (default: sand)",
+    )
+    parser.add_argument(
+        "--night-band",
+        choices=SUPPORTED_BANDS,
+        default="bronze",
+        help="Clock band during nighttime when --clock-band auto (default: bronze)",
+    )
+    parser.add_argument("--latitude", type=float, default=None, help="Latitude override for sunrise/sunset")
+    parser.add_argument("--longitude", type=float, default=None, help="Longitude override for sunrise/sunset")
+    parser.add_argument(
+        "--clock-band-check-seconds",
+        type=float,
+        default=DEFAULT_CLOCK_BAND_CHECK_SECONDS,
+        help="How often auto clock-band mode recomputes day/night (default: 60s)",
     )
     parser.add_argument(
         "--react-second-hand",
@@ -3034,6 +3168,13 @@ async def run(
     history_file: Path,
     theme: str,
     theme_check_seconds: float,
+    night_shift: bool,
+    clock_band: Optional[str],
+    day_band: str,
+    night_band: str,
+    latitude: Optional[float],
+    longitude: Optional[float],
+    clock_band_check_seconds: float,
     react_clock: bool,
     react_second_hand: bool,
     react_frame_workers: int,
@@ -3044,7 +3185,25 @@ async def run(
     global _DEBUG_KBS
     _DEBUG_KBS = debug
     selected_theme = _set_active_theme(theme)
-    print(f"kanbus-watch theme: {theme} -> {selected_theme}")
+    print(f"kanbus-watch theme mode: {theme} -> {selected_theme}")
+    band_decision, monitor_clock_band = _resolve_initial_clock_band(
+        clock_band=clock_band,
+        night_shift=night_shift,
+        day_band=day_band,
+        night_band=night_band,
+        latitude=latitude,
+        longitude=longitude,
+    )
+    print(f"kanbus-watch night-shift: {'enabled' if night_shift else 'disabled'}")
+    print(
+        f"kanbus-watch clock-band: {clock_band or '(none)'} -> {band_decision.band} "
+        f"(source={band_decision.source})"
+    )
+    if band_decision.sunrise is not None and band_decision.sunset is not None:
+        print(
+            "kanbus-watch sun-window: "
+            f"{band_decision.sunrise.isoformat()} .. {band_decision.sunset.isoformat()}"
+        )
     print(f"kanbus-watch root: {root}")
     print("kanbus-watch source: gossip")
     gossip_roots = discover_kanbus_project_roots(root.resolve())
@@ -3097,6 +3256,7 @@ async def run(
                 runtime_base_url=runtime_server.base_url,
                 show_second_hand=react_second_hand,
                 theme=selected_theme,
+                clock_band=band_decision.band,
                 refresh_fps=max(1, fps),
                 frame_workers=max(1, react_frame_workers),
             )
@@ -3117,12 +3277,27 @@ async def run(
         on_theme_change = None
         if hasattr(clock_scene, "set_theme"):
             on_theme_change = clock_scene.set_theme
+        on_band_change = None
+        if hasattr(clock_scene, "set_clock_band"):
+            on_band_change = clock_scene.set_clock_band
         theme_monitor = asyncio.create_task(
             _theme_monitor_loop(
                 mode=theme,
                 check_seconds=max(1.0, theme_check_seconds),
                 stop_event=stop_event,
                 on_theme_change=on_theme_change,
+            )
+        )
+        clock_band_monitor = asyncio.create_task(
+            _clock_band_monitor_loop(
+                enabled=monitor_clock_band,
+                day_band=day_band,
+                night_band=night_band,
+                latitude=latitude,
+                longitude=longitude,
+                check_seconds=max(1.0, clock_band_check_seconds),
+                stop_event=stop_event,
+                on_band_change=on_band_change,
             )
         )
         rotation_guard = asyncio.create_task(
@@ -3168,12 +3343,13 @@ async def run(
                 await stop_event.wait()
         finally:
             stop_event.set()
-            for task in (watcher, consumer, theme_monitor, rotation_guard):
+            for task in (watcher, consumer, theme_monitor, clock_band_monitor, rotation_guard):
                 task.cancel()
             await asyncio.gather(
                 watcher,
                 consumer,
                 theme_monitor,
+                clock_band_monitor,
                 rotation_guard,
                 return_exceptions=True,
             )
@@ -3200,6 +3376,13 @@ def main() -> None:
                 history_file=Path(args.history_file).expanduser(),
                 theme=str(args.theme),
                 theme_check_seconds=max(1.0, args.theme_check_seconds),
+                night_shift=bool(args.night_shift),
+                clock_band=args.clock_band,
+                day_band=str(args.day_band),
+                night_band=str(args.night_band),
+                latitude=args.latitude,
+                longitude=args.longitude,
+                clock_band_check_seconds=max(1.0, args.clock_band_check_seconds),
                 react_clock=bool(args.react_clock),
                 react_second_hand=bool(args.react_second_hand),
                 react_frame_workers=max(1, args.react_frame_workers),
